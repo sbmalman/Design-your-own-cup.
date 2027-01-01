@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Cup by SBM – Design Studio</title>
+<meta name="claude:search" content="Interactive 3D paper cup mockup studio. Pick a cup size from 2.5 to 22 oz and a single, double or ripple wall, upload artwork, place it on the tapered cup, stage product photos, check a print dieline and see the price per cup or month. Downloads are locked for visitors until payment opens; the owner can export images, video and a 3D model. Ivory and beige editor with a large 3D preview, in English and Arabic. Also known as a coffee cup mockup generator or packaging configurator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* One fixed ivory palette, as asked for: no dark variant. */
+:root{--bg:#f4eee2;--panel:#fbf8f1;--sand:#e9e0d0;--line:#dbd0bd;--ink:#15120f;--mute:#695f52;--warn:#9a3412;--ok:#3f6212}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:400 14px/1.45 'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#root{height:100%}
+.boot{height:100%;display:grid;place-content:center;text-align:center;gap:6px}
+.boot b{font-size:32px;font-weight:600;letter-spacing:-.02em}
+.app{height:100%;display:grid;grid-template:56px minmax(0,1fr)/72px 340px minmax(0,1fr);grid-template-areas:"head head head" "rail panel stage"}
+header{grid-area:head;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:0;white-space:nowrap}
+h1 span{font-weight:400;color:var(--mute);margin-inline-start:8px;font-size:14px;letter-spacing:0}
+.grow{flex:1}
+.ib{height:36px;min-width:36px;display:inline-grid;place-items:center;border-radius:8px}
+.ib:hover:not(:disabled){background:var(--sand)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib.on{background:var(--ink);color:var(--panel)}
+.btn{min-height:40px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;text-align:center}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fbf8f1;border-color:var(--ink)}
+.btn.dark:hover:not(:disabled){background:#38302a}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+nav{grid-area:rail;background:var(--panel);border-inline-end:1px solid var(--line);padding:8px 6px;display:flex;flex-direction:column;gap:4px}
+nav button{display:grid;justify-items:center;gap:4px;padding:10px 2px;border-radius:10px;font-size:13px;line-height:1.1;color:var(--mute)}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--ink);color:#fbf8f1}
+aside{grid-area:panel;overflow-y:auto;background:var(--panel);border-inline-end:1px solid var(--line);padding:4px 20px 32px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+section{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:14px}
+section:last-child{border:0}
+h2{font-size:15px;font-weight:600;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2 button{font-weight:500;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+p{margin:0}.note{font-size:13px;color:var(--mute)}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wm{position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27130%27%3E%3Ctext%20x%3D%27110%27%20y%3D%2770%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-24%20110%2065%29%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27600%27%20font-size%3D%2718%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.42%27%20stroke%3D%27%2315120f%27%20stroke-opacity%3D%27.3%27%20stroke-width%3D%27.7%27%3ECup%20by%20SBM%3C/text%3E%3C/svg%3E")}
+fieldset{border:0;margin:0;padding:0}fieldset:disabled{opacity:.5}fieldset:disabled *{cursor:not-allowed}
+.of{display:grid;gap:8px;margin:0;padding:0;list-style:none}.of li{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.of li>span:last-child{flex:none}.of .note{display:block}
+.lk{display:inline-flex;gap:8px;align-items:center}
+.fld .sel{border:1px solid var(--line);background:#fff}
+.tot{font-size:20px;font-weight:600;color:var(--ink);line-height:40px;font-variant-numeric:tabular-nums}
+.sizes button{height:112px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding-bottom:8px;font-weight:500}
+.sizes button svg path{fill:var(--sand);stroke:var(--mute)}
+.sizes button:hover{border-color:var(--mute)}
+.sizes .on,.cards .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.seg{display:flex;background:var(--sand);border-radius:9px;padding:3px;gap:2px}
+.seg button{flex:1;min-height:36px;padding:4px 8px;border-radius:7px;font-weight:500;line-height:1.2;color:var(--mute)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #1512}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.sl input[type=range]{grid-column:1/-1}
+.num{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:13px}
+.num input{width:62px;height:30px;border:1px solid transparent;border-radius:6px;background:transparent;text-align:end;padding:0 6px;color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px}
+.num input:hover,.num input:focus{border-color:var(--line);background:#fff}
+.fld{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.fld .box{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;padding-inline-end:10px}
+.fld input,.fld select,.sel{width:100%;height:40px;border:0;background:transparent;padding:0 10px;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.sel{border:1px solid var(--line);border-radius:8px;background:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--p) 100% no-repeat,var(--line)}
+[dir=rtl] input[type=range]::-webkit-slider-runnable-track{background-position:right}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:3px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw>button,.sw label{width:30px;height:30px;border-radius:50%;border:1px solid #0003;position:relative;display:block}
+.sw .on{outline:2px solid var(--ink);outline-offset:2px}
+.sw label{background:conic-gradient(#c85,#cc8,#8b8,#8bc,#88c,#c8a,#c85);cursor:pointer;overflow:hidden}
+.sw label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.sw label input{position:absolute;inset:-6px;width:50px;height:50px;opacity:0;cursor:pointer}
+.sw code{font:13px ui-monospace,monospace;color:var(--mute)}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;cursor:pointer}
+.tg input{appearance:none;-webkit-appearance:none;width:40px;height:24px;flex:none;border-radius:12px;background:var(--line);margin:0;position:relative;transition:background .15s;cursor:pointer}
+.tg input::after{content:'';position:absolute;inset-block-start:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.tg input:checked{background:var(--ink)}.tg input:checked::after{inset-inline-start:19px}
+.drop{border:1.5px dashed #b9ab93;border-radius:12px;padding:20px 14px;display:grid;justify-items:center;gap:6px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop:hover,.drop:focus-within{border-color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.ds{display:grid;gap:8px}
+.ds>div{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;border:1px solid var(--line);border-radius:10px;padding-inline-end:4px}
+.ds>div.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ds .pick{display:flex;gap:10px;align-items:center;padding:7px;text-align:start}
+.ds canvas{width:78px;height:36px;border-radius:5px;border:1px solid var(--line);flex:none;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0/10px 10px}
+.ds .pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.al{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.al .ib{height:40px;border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cards button{border:1px solid var(--line);border-radius:10px;padding:12px 8px;display:grid;justify-items:center;gap:8px;font-weight:500;line-height:1.2}
+.cards button:hover{border-color:var(--mute)}
+.cards svg{width:64px;height:40px;fill:var(--sand);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+.wl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.wl li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:13px}
+.wl .w{color:var(--warn)}.wl .k{color:var(--ok)}
+main{grid-area:stage;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.view{position:relative;overflow:hidden}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.v3 canvas{cursor:grab}.v3 canvas:active{cursor:grabbing}
+.v2{background:#ece4d5}.v2 canvas{cursor:move}
+.frame{position:absolute;border:1px solid #15120f88;box-shadow:0 0 0 4000px #f4eee266;pointer-events:none;inset:0;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;padding:8px 12px;background:var(--panel);border-top:1px solid var(--line)}
+.bar .g{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.bar .g button:not(.ib){min-height:36px;padding:0 10px;border-radius:8px;font-weight:500;color:var(--mute)}
+.bar .g button:not(.ib):hover{color:var(--ink);background:var(--sand)}
+.bar .g button.on:not(.ib){color:var(--ink);background:var(--sand)}
+.tag{position:absolute;inset-block-start:14px;inset-inline-start:16px;font-size:13px;pointer-events:none;color:#15120f;background:#fbf8f1cc;border-radius:8px;padding:6px 10px}
+.tag b{font-weight:600}
+.toast{position:absolute;inset-block-end:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fbf8f1;border-radius:10px;padding:10px 16px;max-width:min(90%,460px);z-index:9;width:max-content}
+.busy{position:absolute;inset:0;background:#f4eee2dd;display:grid;place-content:center;gap:14px;text-align:center;z-index:8;width:auto}
+.busy progress{width:240px;height:4px;accent-color:var(--ink)}
+.dropping{position:fixed;inset:10px;border:2px dashed var(--ink);border-radius:16px;background:#f4eee2ee;z-index:20;display:grid;place-content:center;font-size:24px;font-weight:600;pointer-events:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.key i{display:inline-block;width:18px;border-top:2px solid;vertical-align:middle;margin-inline-end:6px}
+@media(max-width:1000px){.app{grid-template-columns:64px 290px minmax(0,1fr)}aside{padding-inline:14px}}
+@media(max-width:760px){
+ .app{grid-template:52px minmax(0,46%) auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"head" "stage" "rail" "panel"}
+ header{padding:0 10px;gap:2px}h1{font-size:16px}h1 span{display:none}
+ header .btn{padding:6px 12px;min-height:36px}
+ nav{flex-direction:row;border:0;border-block:1px solid var(--line);padding:4px}
+ nav button{flex:1;padding:7px 0;font-size:13px}nav svg.i{width:18px;height:18px}
+ aside{border:0;padding-bottom:40px}
+ .bar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 8px}.bar .g{flex-wrap:nowrap;flex:none}.bar .g button{flex:none;white-space:nowrap}.key{flex:none;flex-wrap:nowrap}
+ .tag{inset-block-start:8px;inset-inline-start:8px}
+ input,select,.num input{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="root"><div class="boot"><b>Cup by SBM</b><span id="bootmsg">Design Studio · preparing the 3D stage</span></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>addEventListener('error',e=>{const b=document.getElementById('bootmsg');if(b)b.textContent='The studio could not start: '+(e.message||'a library did not load')+'. Reload to try again.'},true)</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+
+/* ───────────── Language ───────────── */
+const TXT={
+studio:['Design Studio','استوديو التصميم'],
+price:['Prices','الأسعار'],perCup:['per cup','للكوب'],once:['One cup','كوب واحد'],onceN:['Pay once and it stays yours.','تدفع مرة واحدة ويبقى لك.'],sub:['Monthly subscription','اشتراك شهري'],subN:['Every cup while you are subscribed.','كل الأكواب طوال مدة الاشتراك.'],month:['a month','شهريًا'],
+lockT:['Downloads open after payment','التنزيل يفتح بعد الدفع'],lockN:['Design and preview for free. Payment is not open yet, so downloads are locked for now.','صمّم وعاين مجانًا. الدفع غير متاح بعد، لذلك التنزيل مقفل حاليًا.'],ownerN:['You own this page, so downloads are open for you. Visitors see them locked.','أنت مالك الصفحة، لذلك التنزيل مفتوح لك. الزوار يرونه مقفلًا.'],
+cup:['Cup','الكوب'],art:['Artwork','التصميم'],look:['Finish','اللمسات'],scene:['Scene','المشهد'],print:['Print','الطباعة'],export:['Export','تصدير'],
+undo:['Undo','تراجع'],redo:['Redo','إعادة'],reset:['Reset','إعادة ضبط'],
+size:['Cup size','حجم الكوب'],oz:['oz','أونصة'],type:['Cup type','نوع الكوب'],single:['Single wall','جدار واحد'],double:['Double wall','جدار مزدوج'],ripple:['Ripple wall','جدار مموّج'],
+supplier:['Supplier measurements','مقاسات المورّد'],supNote:['These start from typical sizes. Every manufacturer differs, so enter the numbers from your supplier’s spec sheet.','هذه القيم تبدأ من مقاسات شائعة. تختلف المقاسات بين المصانع، لذا أدخل الأرقام من ورقة مواصفات المورّد.'],
+top:['Rim diameter','قطر الحافة'],bot:['Base diameter','قطر القاعدة'],h:['Height','الارتفاع'],mm:['mm','مم'],
+profiles:['Supplier profiles','ملفات المورّدين'],profName:['Profile name','اسم الملف'],save:['Save','حفظ'],apply:['Apply','تطبيق'],remove:['Remove','حذف'],
+profNote:['Saves the current size, wall type, cup measurements and dieline.','يحفظ الحجم ونوع الجدار والمقاسات وقالب القص الحالي.'],
+upload:['Upload your design','ارفع تصميمك'],upNote:['PNG, JPG, SVG or WebP. Drop several to use them on different cups.','PNG أو JPG أو SVG أو WebP. يمكنك إسقاط عدة ملفات لاستخدامها على أكواب مختلفة.'],
+designs:['Designs','التصاميم'],sampleNote:['The three starting designs are samples. Your files are never altered.','التصاميم الثلاثة الأولى نماذج فقط. لا يتم تعديل ملفاتك إطلاقًا.'],
+wrap:['Wrap','الالتفاف'],full:['Full wrap','التفاف كامل'],partial:['Partial','جزئي'],tile:['Repeat','تكرار'],
+cover:['Fill area','ملء المساحة'],contain:['Show all','إظهار الكل'],coverage:['Width around cup','العرض حول الكوب'],tileW:['Repeat width','عرض التكرار'],
+mapping:['Taper handling','معالجة الشكل المخروطي'],mtemplate:['Supplier warp','قالب المورّد'],mtrue:['True shape','أبعاد حقيقية'],mfan:['Curved file','ملف منحنٍ'],
+mtemplateN:['Your flat rectangle fills the print area exactly. It narrows towards the base, as it does when a supplier bends it to the dieline.','يملأ المستطيل المسطح مساحة الطباعة تمامًا، ويضيق نحو القاعدة كما يحدث عند ثنيه على قالب المورّد.'],
+mtrueN:['Compensates for the cone so circles stay round and lettering keeps its proportions.','يعوّض الشكل المخروطي فتبقى الدوائر مستديرة وتحافظ الحروف على نسبها.'],
+mfanN:['For a file already drawn in the curved dieline shape. It is laid on the cup without bending it again.','لملف مرسوم مسبقًا على شكل القالب المنحني. يوضع على الكوب دون ثنيه مرة أخرى.'],
+place:['Position and size','الموضع والحجم'],scale:['Scale','المقياس'],px:['Move across','تحريك أفقي'],py:['Move up or down','تحريك رأسي'],rot:['Rotate','تدوير'],
+al:['Align left','محاذاة يسار'],ac:['Centre across','توسيط أفقي'],ar:['Align right','محاذاة يمين'],at:['Align top','محاذاة أعلى'],am:['Centre vertically','توسيط رأسي'],ab:['Align bottom','محاذاة أسفل'],
+printed:['Printed size','الحجم المطبوع'],proportion:['Proportions are always locked, so nothing is stretched.','النِّسَب مقفلة دائمًا فلا يحدث أي تمدد.'],
+paper:['Paper colour','لون الورق'],inner:['Cup interior','داخل الكوب'],base:['Bottom rim','الحافة السفلية'],lidc:['Lid colour','لون الغطاء'],lid:['Lid','الغطاء'],finish:['Paper finish','ملمس الورق'],matte:['Matte','مطفي'],gloss:['Glossy','لامع'],custom:['Custom colour','لون مخصص'],
+layout:['Product photography','تصوير المنتج'],l_single:['One cup','كوب واحد'],l_pair:['Two cups','كوبان'],l_stack:['Stacked','أكواب مكدسة'],l_float:['Floating','كوب طائر'],l_tilt:['Tilted','كوب مائل'],l_top:['Top-down','منظر علوي'],l_multi:['Different designs','تصاميم مختلفة'],
+count:['Number of cups','عدد الأكواب'],gap:['Spacing','التباعد'],tilt:['Tilt','الميل'],lift:['Height above ground','الارتفاع عن الأرض'],slot:['Design on cup','تصميم الكوب'],auto:['Automatic','تلقائي'],
+bg:['Background','الخلفية'],falloff:['Studio falloff','تدرج الاستوديو'],lights:['Light and shadow','الضوء والظل'],light:['Lighting intensity','شدة الإضاءة'],shadow:['Shadow intensity','شدة الظل'],ldir:['Light direction','اتجاه الضوء'],
+camera:['Camera angle','زاوية الكاميرا'],az:['Orbit','الدوران'],el:['Elevation','الارتفاع'],fov:['Lens angle','زاوية العدسة'],speed:['Rotation speed','سرعة الدوران'],spin:['Turn cups','تدوير الأكواب'],
+front:['Front','أمام'],back:['Back','خلف'],left:['Left','يسار'],right:['Right','يمين'],vtop:['Top','أعلى'],bottom:['Bottom','أسفل'],zin:['Zoom in','تكبير'],zout:['Zoom out','تصغير'],fit:['Fit to view','ملاءمة العرض'],arot:['Automatic rotation','دوران تلقائي'],
+v3:['3D cup','كوب ثلاثي الأبعاد'],v2:['Print sheet','ورقة الطباعة'],fan:['Tapered dieline','قالب مخروطي'],flat:['Flat artwork','تصميم مسطح'],
+area:['Print area','مساحة الطباعة'],W:['Width (top arc)','العرض (القوس العلوي)'],H:['Height (slant)','الارتفاع (المائل)'],Wb:['Bottom arc','القوس السفلي'],pgap:['Below rim','المسافة تحت الحافة'],std:['Use 237 × 79 mm','استخدم 237 × 79 مم'],
+margins:['Margins and seam','الهوامش واللحام'],bleed:['Bleed','النزف'],safe:['Safe margin','هامش الأمان'],overlap:['Seam overlap','تداخل اللحام'],oside:['Overlap side','جهة التداخل'],
+show:['Show on sheet','إظهار على الورقة'],cut:['Cut line','خط القص'],seam:['Seam and overlap','اللحام والتداخل'],dims:['Dimensions','الأبعاد'],toBleed:['Extend artwork into bleed','مدّ التصميم إلى النزف'],
+tpl:['Supplier dieline overlay','تراكب قالب المورّد'],tplN:['Load your supplier’s template (PNG, JPG or SVG) as a guide. It is stretched to the cut outline.','حمّل قالب المورّد (PNG أو JPG أو SVG) كدليل. يتم مدّه ليطابق حدود القص.'],tplAdd:['Load template','تحميل القالب'],opac:['Opacity','الشفافية'],
+checks:['Print checks','فحص الطباعة'],checkNote:['Automatic check. Confirm against your supplier’s proof before printing.','فحص تلقائي. تأكد من بروفة المورّد قبل الطباعة.'],
+c_ok:['No text, logo or QR code found too close to an edge.','لا توجد نصوص أو شعارات أو رموز QR قريبة جدًا من الحواف.'],
+c_cut:['{n} element(s) cross a cutting edge and will be trimmed.','{n} عنصر يتجاوز خط القص وسيتم قطعه.'],
+c_near:['{n} element(s), such as text or a logo, sit inside the {s} mm safe margin.','{n} عنصر مثل نص أو شعار داخل هامش الأمان {s} مم.'],
+c_seam:['{n} element(s) sit too close to the seam at the back.','{n} عنصر قريب جدًا من اللحام الخلفي.'],
+c_qr:['The QR code is too close to a cutting edge or the seam. It may not scan.','رمز QR قريب جدًا من حافة القص أو اللحام وقد لا يُقرأ.'],
+c_qrs:['The QR code prints at {n} mm. Use at least 15 mm on a curved cup.','رمز QR سيُطبع بحجم {n} مم. استخدم 15 مم على الأقل على كوب منحنٍ.'],
+c_qrok:['QR code found, clear of every edge ({n} mm).','تم العثور على رمز QR بعيد عن كل الحواف ({n} مم).'],
+c_dpi:['The artwork prints at about {n} dpi. Aim for 300 dpi.','سيُطبع التصميم بدقة {n} نقطة/بوصة تقريبًا. يُفضّل 300.'],
+c_bleed:['The artwork stops at the cut line. Turn on “Extend artwork into bleed” or supply it with bleed.','ينتهي التصميم عند خط القص. فعّل «مدّ التصميم إلى النزف» أو أرسله مع نزف.'],
+c_width:['The print width is {n} mm {d} than the cup wall at that height ({c} mm).','عرض الطباعة {d} من محيط الجدار عند هذا الارتفاع ({c} مم) بمقدار {n} مم.'],
+wider:['wider','أكبر'],narrower:['narrower','أصغر'],
+c_tall:['The print height is taller than the cup wall. The preview is limited to the wall.','ارتفاع الطباعة أكبر من جدار الكوب. المعاينة محدودة بارتفاع الجدار.'],
+c_busy:['The artwork is detailed right up to the edges. Check that no lettering is there.','التصميم مليء بالتفاصيل حتى الحواف. تأكد من عدم وجود حروف هناك.'],
+images:['Mockup images','صور النماذج'],ratio:['Frame','الإطار'],view:['View','العرض'],quality:['Long side','الضلع الأطول'],png:['PNG mockup','نموذج PNG'],jpg:['JPG photograph','صورة JPG'],tpng:['Transparent PNG','PNG بخلفية شفافة'],keepSh:['Keep shadow on transparent PNG','إبقاء الظل في PNG الشفاف'],
+video:['360° video','فيديو 360°'],secs:['Length','المدة'],s:['s','ث'],rec:['Create video','إنشاء الفيديو'],
+sheet:['2D artwork','التصميم ثنائي الأبعاد'],sheetPng:['Proof with guides, PNG','بروفة مع الخطوط PNG'],sheetArt:['Artwork only, 300 dpi PNG','التصميم فقط PNG 300'],sheetSvg:['Dieline, SVG in mm','قالب القص SVG بالمم'],
+model:['3D model','النموذج ثلاثي الأبعاد'],glb:['GLB model','نموذج GLB'],glbN:['Downloads as a ZIP holding the .glb file, because this viewer does not allow .glb downloads directly.','يتم تنزيله كملف ZIP يحتوي على ملف ‎.glb لأن هذا العارض لا يسمح بتنزيل ‎.glb مباشرة.'],
+working:['Preparing file','جارٍ تجهيز الملف'],rendering:['Rendering video','جارٍ إنشاء الفيديو'],cancel:['Cancel','إلغاء'],
+saved:['File handed to your browser: {n}','تم تسليم الملف للمتصفح: {n}'],declined:['Download cancelled.','تم إلغاء التنزيل.'],noDl:['Downloads are not available in this view. Open the artifact signed in to Claude.','التنزيل غير متاح في هذا العرض. افتح الصفحة بعد تسجيل الدخول إلى Claude.'],fail:['That did not work: {n}','تعذّر ذلك: {n}'],
+badFile:['{n} is not a PNG, JPG, SVG or WebP image.','{n} ليس صورة PNG أو JPG أو SVG أو WebP.'],added:['Design added and wrapped around the cup.','تمت إضافة التصميم ولفّه حول الكوب.'],dropHere:['Drop your artwork','أسقط تصميمك هنا'],
+drag:['Drag to move the artwork, scroll to resize it.','اسحب لتحريك التصميم، ومرّر لتغيير حجمه.'],nogl:['This browser cannot start WebGL, so the 3D cup is unavailable. The print sheet still works.','لا يستطيع هذا المتصفح تشغيل WebGL، لذا الكوب ثلاثي الأبعاد غير متاح. ورقة الطباعة تعمل.'],lang:['العربية','English'],sheetSeam:['seam','لحام'],sheetOv:['overlap','تداخل']
+};
+let LANG='en';
+const t=(k,v)=>{let s=(TXT[k]||[k,k])[LANG==='ar'?1:0];if(v)for(const a in v)s=s.replace(`{${a}}`,v[a]);return s};
+
+/* ───────────── Price ───────────── */
+const PRICE={cup:10,month:30};
+const money=n=>`${n} ${LANG==='ar'?'درهم':'AED'}`;
+/* Only the page owner can download until real payments exist. Locked unless the platform says otherwise. */
+let OWNER=false;
+
+/* ───────────── Cup data (typical sizes, mm; all editable) ───────────── */
+const SIZES={2.5:[52,37,54],4:[62,46,62],6:[72,52,78],8:[80,56,92],10:[90,61,95],12:[90,60,110],16:[90,59,136],20:[90,61,158],22:[90,60,170]};
+const OZ=Object.keys(SIZES).map(Number).sort((a,b)=>a-b);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,r1=v=>Math.round(v*10)/10;
+const key=(s,ty)=>s+'-'+ty;
+const curlOf=top=>clamp(top*.0275,1.4,2.5);
+/* sleeve clearance from the inner cup: [at top, at base, ripple depth] */
+const WALL={single:[.08,.08,0],double:[.5,1.15,0],ripple:[.45,.7,.85]};
+function wallOf(c){const rw=c.top/2-curlOf(c.top),rb=c.bot/2,S=Math.hypot(c.h,rw-rb);return{rw,rb,S,at:s=>rb+(rw-rb)*s/S,y:s=>s*c.h/S}}
+function defaults(size,ty){
+  const [top,bot,h]=SIZES[size],c={top,bot,h},w=wallOf(c),k=clamp(h/92,.62,1.25);
+  c.pgap=ty==='single'?r1(4.4*clamp(k,.8,1)):r1(5.2*clamp(k,.8,1));
+  const band=ty==='single'?3:8.4*k,st=w.S-c.pgap;
+  c.H=Math.round(st-band);c.W=Math.round(2*Math.PI*(w.at(st)+WALL[ty][0]));c.Wb=0;
+  if(size==8&&ty==='double'){c.W=237;c.H=79}
+  return c;
+}
+const spec=S=>({...defaults(S.size,S.type),...(S.over[key(S.size,S.type)]||{})});
+/* Everything derived from the measurements, shared by 3D, dieline and checks */
+function geo(S){
+  const c=spec(S),w=wallOf(c),[ot,ob,rip]=WALL[S.type];
+  const st=Math.max(8,w.S-c.pgap),H=Math.min(c.H,st-1),sb=st-H;
+  const off=s=>lerp(ob,ot,s/w.S),rt=w.at(st)+off(st),rbz=w.at(sb)+off(sb),circ=2*Math.PI*rt;
+  const ratio=clamp((c.Wb>0?c.Wb/c.W:rbz/rt),.3,.995);
+  const R1=c.H/(1-ratio),R2=R1*ratio;
+  const near=Math.abs(c.W/circ-1)<.03;
+  return{...c,...w,ty:S.type,st,sb,Hz:H,rt,rbz,circ,rip,off,ratio,R1,R2,theta:c.W/R1,cover:near?1:c.W/circ,rho:(1-ratio)/Math.log(1/ratio),tall:c.H>st-1};
+}
+
+/* ───────────── Store with undo ───────────── */
+const ART={mode:'full',fit:'cover',map:'template',cov:40,tile:40,scale:100,x:0,y:0,rot:0};
+const INIT={size:8,type:'double',over:{},designs:[],active:null,slots:{},
+ paper:'#ffffff',inner:'#ffffff',base:'#ffffff',lidc:'#1b1917',lid:false,finish:'matte',
+ layout:'single',count:3,stackN:5,gap:100,tilt:24,lift:35,bg:'#ebe2d3',falloff:true,light:100,shadow:55,ldir:-40,
+ az:16,el:12,fov:26,auto:false,speed:35,spin:0,
+ bleed:3,safe:5,ov:8,oside:'right',sheet:'fan',toBleed:false,show:{bleed:true,safe:true,cut:true,seam:true,dims:true},tplA:50,
+ ratio:'view',q:3840,secs:8,keepSh:true,profiles:[]};
+const store={s:INIT,past:[],fut:[],subs:new Set,k:'',tm:0,
+ set(p,k=''){const n={...this.s,...(typeof p==='function'?p(this.s):p)};
+  if(k!==null){const now=Date.now();if(!k||k!==this.k||now-this.tm>700){this.past.push(this.s);if(this.past.length>80)this.past.shift()}this.fut=[];this.k=k;this.tm=now}
+  this.s=n;this.emit()},
+ undo(){if(this.past.length){this.fut.push(this.s);this.s=this.past.pop();this.k='';this.emit()}},
+ redo(){if(this.fut.length){this.past.push(this.s);this.s=this.fut.pop();this.k='';this.emit()}},
+ emit(){this.subs.forEach(f=>f());persist()}};
+const active=S=>S.designs.find(d=>d.id===S.active)||S.designs[0];
+
+/* Work is kept in this browser (IndexedDB) so a reload does not lose it */
+let DB=null;const idb=new Promise(r=>{try{const q=indexedDB.open('cup-by-sbm',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(DB=q.result);q.onerror=()=>r(null)}catch{r(null)}setTimeout(()=>r(null),1500)});
+const kvPut=(k,v)=>{try{DB?.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch{}};
+const kvGet=k=>new Promise(r=>{try{const q=DB.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch{r()}});
+let pt;const persist=()=>{clearTimeout(pt);pt=setTimeout(()=>kvPut('state',{...store.s,LANG}),400)};
+
+/* ───────────── Artwork sources ───────────── */
+const SRC=new Map;   /* id → {img,w,h,vector} : the untouched original */
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const loadImg=url=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>no(new Error('image could not be read'));i.src=url});
+async function readArt(blob,name){
+  const svg=/svg/.test(blob.type)||/\.svg$/i.test(name||'');
+  if(!svg&&!/image\/(png|jpe?g|webp)/.test(blob.type)&&!/\.(png|jpe?g|webp)$/i.test(name||''))throw 0;
+  if(svg){ /* give the vector a large pixel size so it stays sharp */
+    const doc=new DOMParser().parseFromString(await blob.text(),'image/svg+xml'),el=doc.documentElement;
+    if(el.nodeName.toLowerCase()!=='svg')throw 0;
+    let vb=(el.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+    let w=parseFloat(el.getAttribute('width')),h=parseFloat(el.getAttribute('height'));
+    if(vb.length===4&&vb[2]>0&&vb[3]>0){if(!(w>0&&h>0)||/%/.test(el.getAttribute('width')+el.getAttribute('height'))){w=vb[2];h=vb[3]}}
+    else{w=w>0?w:300;h=h>0?h:150;el.setAttribute('viewBox',`0 0 ${w} ${h}`)}
+    const k=4096/Math.max(w,h);el.setAttribute('width',w*k);el.setAttribute('height',h*k);
+    const img=await loadImg(URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)],{type:'image/svg+xml'})));
+    return{img,w:Math.round(w*k),h:Math.round(h*k),vector:true};
+  }
+  const img=await loadImg(URL.createObjectURL(blob));return{img,w:img.naturalWidth,h:img.naturalHeight,vector:false};
+}
+function drawSample(n){
+  const c=mk(2844,948),g=c.getContext('2d'),W=2844,H=948,F="'Instrument Sans','IBM Plex Sans Arabic',sans-serif";
+  const P=[['#e8dcc8','#1a1714','#b98d5f'],['#1d1a17','#efe6d6','#a88a62'],['#8f9a80','#f6f1e4','#2b3024']][n];
+  g.fillStyle=P[0];g.fillRect(0,0,W,H);
+  const u=H/4;
+  if(n===0)for(let i=0;i<12;i++)for(let j=0;j<4;j++){const x=i*u,y=j*u;if(i>=4&&i<8)continue;
+    g.fillStyle=(i+j)%3?P[1]:P[2];g.beginPath();const q=(i*3+j*5)%4;g.moveTo(x+(q&1?u:0),y+(q&2?u:0));g.arc(x+(q&1?u:0),y+(q&2?u:0),u,[0,Math.PI/2,-Math.PI/2,Math.PI][q],[Math.PI/2,Math.PI,0,Math.PI*1.5][q]);g.fill()}
+  if(n===1){g.lineWidth=11;for(const cx of [W*.12,W*.88])for(let r=60;r<900;r+=52){g.strokeStyle=r%156===60?P[2]:P[1];g.save();g.beginPath();g.rect(cx<W/2?0:W*.655,0,W*.345,H);g.clip();g.beginPath();g.arc(cx,H*1.02,r,0,7);g.stroke();g.restore()}}
+  if(n===2){for(let i=0;i<16;i++){const x=(i+.5)*W/16;if(x>W*.34&&x<W*.66)continue;for(let j=0;j<7;j++){g.fillStyle=(i+j)%2?P[1]:P[2];g.save();g.translate(x,(j+.5)*H/7);g.rotate((i+j)%2?.7:-.7);g.beginPath();g.ellipse(0,0,24,60,0,0,7);g.fill();g.restore()}}}
+  g.fillStyle=P[1];g.textAlign='center';g.textBaseline='alphabetic';
+  g.font='700 250px '+F;g.fillText('SBM',W/2,H*.53);
+  g.font='500 66px '+F;g.fillText(['good coffee, daily','slow mornings','picked by hand'][n],W/2,H*.67);
+  g.fillRect(W/2-46,H*.745,92,7);
+  return{img:c,w:W,h:H,vector:false,sample:n};
+}
+async function addFiles(files,say){
+  let ok=0;for(const f of files){try{
+    const src=await readArt(f,f.name),id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    SRC.set(id,src);kvPut('src:'+id,f);
+    const G=geo(store.s),k=(src.w/src.h)/(G.W/G.H),fits=k>.86&&k<1.16;
+    const d={id,name:f.name,art:{...ART,fit:fits?'cover':'contain',map:fits?'template':'true'}};
+    store.set(S=>({designs:[...S.designs,d],active:id,slots:{}}));ok++;
+  }catch(e){say(t('badFile',{n:f.name}))}}
+  if(ok)say(t('added'));
+}
+
+/* ───────────── Flat composition: artwork → print rectangle (mm) ───────────── */
+const unbent=new Map;
+function sourceFor(d,G){
+  const s=SRC.get(d.id);if(!s||d.art.map!=='fan')return s;
+  const k=[d.id,G.W,G.H,G.ratio].join();let c=unbent.get(k);if(c)return c;
+  /* A pre-curved file: read it back through the fan so it is not bent twice */
+  const cap=Math.min(1,4096/Math.max(s.w,s.h)),sw=Math.round(s.w*cap),sh=Math.round(s.h*cap),a=mk(sw,sh),ag=a.getContext('2d',{willReadFrequently:true});
+  ag.imageSmoothingQuality='high';ag.drawImage(s.img,0,0,sw,sh);const I=ag.getImageData(0,0,sw,sh).data;
+  const ow=2600,oh=Math.round(ow*G.H/G.W),o=mk(ow,oh),og=o.getContext('2d'),O=og.createImageData(ow,oh),D=O.data;
+  const hx=G.R1*Math.sin(Math.min(G.theta/2,Math.PI/2)),y0=G.R1,yh=G.R1-G.R2*Math.cos(G.theta/2);
+  for(let i=0;i<ow;i++){const an=((i+.5)/ow-.5)*G.theta,sn=Math.sin(an),cs=Math.cos(an);
+    for(let j=0;j<oh;j++){const R=G.R1-(j+.5)/oh*G.H,X=clamp((R*sn/hx+1)/2*sw-.5,0,sw-1.001),Y=clamp((y0-R*cs)/yh*sh-.5,0,sh-1.001);
+      const x=X|0,y=Y|0,fx=X-x,fy=Y-y,p=(y*sw+x)*4,q=p+sw*4,o4=(j*ow+i)*4;
+      for(let n=0;n<4;n++)D[o4+n]=(I[p+n]*(1-fx)+I[p+4+n]*fx)*(1-fy)+(I[q+n]*(1-fx)+I[q+4+n]*fx)*fy}}
+  og.putImageData(O,0,0);c={img:o,w:ow,h:oh};unbent.clear();unbent.set(k,c);return c;
+}
+/* physical size of the artwork in mm, before rotation */
+function artSize(d,G,S){
+  const s=sourceFor(d,G);if(!s)return null;const a=d.art,rho=a.map==='true'?G.rho:1,A=s.w/s.h,b=S.toBleed?S.bleed*2:0;
+  const aw=(G.W+b)*rho,ah=G.H+b;let w;
+  if(a.mode==='partial')w=G.W*rho*a.cov/100;else if(a.mode==='tile')w=a.tile;
+  else w=a.fit==='cover'?Math.max(aw,ah*A):Math.min(aw,ah*A);
+  w*=a.scale/100;return{s,w,h:w/A,rho};
+}
+function compose(c,d,G,S,ppm,bx,by,paper){
+  c.width=Math.max(1,Math.round((G.W+2*bx)*ppm));c.height=Math.max(1,Math.round((G.H+2*by)*ppm));
+  const g=c.getContext('2d');if(paper){g.fillStyle=paper;g.fillRect(0,0,c.width,c.height)}
+  const z=d&&artSize(d,G,S);if(!z)return c;const a=d.art;
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  g.scale(c.width/(G.W+2*bx),c.height/(G.H+2*by));g.translate(G.W/2+bx,G.H/2+by);
+  const put=(x,y)=>{g.save();g.translate(x,y);g.scale(1/z.rho,1);g.rotate(a.rot*Math.PI/180);g.drawImage(z.s.img,-z.w/2,-z.h/2,z.w,z.h);g.restore()};
+  if(a.mode==='tile'){const n=Math.max(1,Math.round(G.W*z.rho/z.w)),dx=G.W/n,dy=z.h*(dx*z.rho/z.w),m=Math.ceil((G.H/2+by+Math.abs(a.y))/dy)+1;
+    for(let i=-Math.ceil(n/2)-2;i<=Math.ceil(n/2)+2;i++)for(let j=-m;j<=m;j++)put(i*dx+a.x%dx,j*dy+a.y)}
+  else{const e=extent(z,a);if(e.w<=G.W*1.006)for(const o of[-G.W,G.W])put(a.x+o,a.y);put(a.x,a.y)}
+  return c;
+}
+const extent=(z,a)=>{const r=a.rot*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r));return{w:(z.w*c+z.h*s)/z.rho,h:z.w*s+z.h*c}};
+
+/* ───────────── Geometry (scene unit = 1 cm) ───────────── */
+const TAU=Math.PI*2;
+/* Parametric surface P(u,t) with finite-difference normals; u runs left→right as seen from outside */
+function surf(P,nu,nv,{uv,shade}={}){
+  const n=(nu+1)*(nv+1),p=new Float32Array(n*3),N=new Float32Array(n*3),A=new Float32Array(n*2),B=new Float32Array(n*2),C=new Float32Array(n*3),ix=[];
+  const e=1e-4,a=[],b=[],c=[],d=[];let k=0;
+  const at=(u,v,o)=>{P(u,v,o);return o},q=[];
+  for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++,k++){const u=i/nu,v=j/nv;
+    at(u,v,q);at(Math.min(1,u+e),v,a);at(Math.max(0,u-e),v,b);at(u,Math.min(1,v+e),c);at(u,Math.max(0,v-e),d);
+    const x1=a[0]-b[0],y1=a[1]-b[1],z1=a[2]-b[2],x2=c[0]-d[0],y2=c[1]-d[1],z2=c[2]-d[2];
+    let nx=y1*z2-z1*y2,ny=z1*x2-x1*z2,nz=x1*y2-y1*x2,l=Math.hypot(nx,ny,nz)||1;
+    p.set(q,k*3);N.set([nx/l,ny/l,nz/l],k*3);const w=uv?uv(u,v):[u,v];A.set(w,k*2);B.set([u*12,v*4.5],k*2);const s=shade?shade(u,v):1;C.set([s,s,s],k*3);
+    if(i<nu&&j<nv){const o=k+nu+1;ix.push(k,k+1,o,k+1,o+1,o)}}
+  return geom(p,N,A,B,C,ix);
+}
+function geom(p,N,A,B,C,ix){const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(A,2));g.setAttribute('uv1',new THREE.BufferAttribute(B,2));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(ix);return g}
+/* Revolve a [r,y] profile (mm). Up the outside and down the inside = faces the viewer. */
+function lathe(pts,seg=144,shade){
+  const m=pts.length,nr=[];
+  for(let j=0;j<m;j++){let x=0,y=0;for(const q of[j-1,j])if(q>=0&&q<m-1){const dr=pts[q+1][0]-pts[q][0],dy=pts[q+1][1]-pts[q][1];x+=dy;y-=dr}const l=Math.hypot(x,y)||1;nr.push([x/l,y/l])}
+  const n=(seg+1)*m,p=new Float32Array(n*3),N=new Float32Array(n*3),A=new Float32Array(n*2),B=new Float32Array(n*2),C=new Float32Array(n*3),ix=[];let k=0;
+  for(let j=0;j<m;j++){const[r,y]=pts[j],s=shade?shade(r,y,j):1;for(let i=0;i<=seg;i++,k++){const f=(i/seg-.5)*TAU,sn=Math.sin(f),cs=Math.cos(f);
+    p.set([r*sn/10,y/10,r*cs/10],k*3);N.set([nr[j][0]*sn,nr[j][1],nr[j][0]*cs],k*3);A.set([i/seg,j/(m-1)],k*2);B.set([i/seg*12,(y+r)/20],k*2);C.set([s,s,s],k*3);
+    if(i<seg&&j<m-1){const o=k+seg+1;ix.push(k,k+1,o,k+1,o+1,o)}}}
+  return geom(p,N,A,B,C,ix);
+}
+/* round polyline corners: each point [r,y,radius] */
+function round(P){const o=[];P.forEach((p,i)=>{const k=p[2]||0;if(!k||!i||i===P.length-1){o.push([p[0],p[1]]);return}
+  const a=P[i-1],b=P[i+1],la=Math.hypot(a[0]-p[0],a[1]-p[1]),lb=Math.hypot(b[0]-p[0],b[1]-p[1]),ka=Math.min(k,la*.49)/la,kb=Math.min(k,lb*.49)/lb;
+  const s=[p[0]+(a[0]-p[0])*ka,p[1]+(a[1]-p[1])*ka],e=[p[0]+(b[0]-p[0])*kb,p[1]+(b[1]-p[1])*kb];
+  for(let n=0;n<=7;n++){const q=n/7,w=1-q;o.push([w*w*s[0]+2*w*q*p[0]+q*q*e[0],w*w*s[1]+2*w*q*p[1]+q*q*e[1]])}});return o}
+const split=(P,n)=>{const o=[];for(let i=0;i<P.length-1;i++)for(let k=0;k<n;k++)o.push([lerp(P[i][0],P[i+1][0],k/n),lerp(P[i][1],P[i+1][1],k/n)]);o.push(P[P.length-1]);return o};
+
+function buildParts(G,ovmm,log){
+  const {rw,rb,h,rt,rbz,st,sb,Hz}=G,th=.38,ry=clamp(h*.0175,1.2,1.7),ro=G.top/2,ri=rw-th,rx=(ro-ri)/2,cx=ri+rx,cy=h-ry,parts=[];
+  const fl=clamp(h*.075,4,8);
+  /* interior: curled rim → inner wall → floor. Depth darkening is baked in as vertex colour. */
+  const rim=[];for(let i=0;i<=26;i++){const a=(-115+295*i/26)*Math.PI/180;rim.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}
+  const innerAt=y=>rb-th+(rw-rb)*y/h;
+  const ins=split([[ri,cy],[innerAt(fl+1.6),fl+1.6]],18),flo=round([[innerAt(fl+1.6),fl+1.6],[innerAt(fl),fl,1.4],[0,fl]]);
+  const deep=(r,y)=>y>=cy?1:1-.46*Math.pow((cy-y)/(cy-fl),.75);
+  parts.push({m:'inner',g:lathe([...rim,...ins.slice(1),...split(flo.slice(1),3)],160,(r,y)=>y<fl+.05?lerp(.56,.44,r/rb):deep(r,y))});
+  /* base: recessed underside → folded skirt → visible bottom rim */
+  const bandTop=G.ty==='single'?Math.min(sb,3.2):sb+3,by=G.y(bandTop),br=G.at(bandTop);
+  parts.push({m:'base',g:lathe(round([[0,fl-.7],[rb-1.5,fl-.7,.5],[rb-1.9,.9,.3],[rb-1.7,0,.35],[rb-.05,0,.45],[rb+(br-rb)*.12,by*.12],[lerp(rb,br,.8),by*.8],[br,by]]),160,(r,y)=>r<rb-1.4&&y>.2?.5+.2*r/rb:G.ty!=='single'&&y>G.y(sb)-2.2?lerp(1,.55,clamp((y-G.y(sb)+2.2)/2.2,0,1)):1)});
+  /* bare board of the cup wall */
+  parts.push({m:'board',g:lathe(split([[br-.02,by],...(G.ty==='single'?[[br-.2,by+.05],[rb+(rw-rb)*(G.y(st)-.2)/h-.2,G.y(st)-.2]]:[]),[rb+(rw-rb)*(cy-ry*.4)/h,cy-ry*.4]],12),160,(r,y)=>1-.4*clamp((y-(cy-ry-1.6))/1.6,0,1))});
+  /* printed wall or sleeve */
+  const ribs=G.rip?Math.round(TAU*(rt+rbz)/2/3.7):0,ov=clamp(ovmm/G.circ,.004,.2),step=G.ty==='single'?.3:.42,K=G.ratio;
+  const rad=(u,v)=>{let r=lerp(rbz,rt,v);if(ribs)r+=G.rip*Math.pow(.5+.5*Math.cos((u-.5)*TAU*ribs),.85);return r+step*clamp((u-(1-ov))/.0025,0,1)};
+  const y0=G.y(sb),y1=G.y(st);
+  const P=(u,v,o,d=0,dy=0)=>{const f=(u-.5)*TAU,r=(rad(u,v)-d)/10;o[0]=r*Math.sin(f);o[1]=(lerp(y0,y1,v)+dy)/10;o[2]=r*Math.cos(f)};
+  const k3=rbz/rt,vmap=v=>log?Math.log((k3+(1-k3)*v)/k3)/Math.log(1/k3):v,nu=ribs?ribs*12:200;
+  parts.push({m:'art',g:surf((u,v,o)=>P(u,v,o),nu,28,{uv:(u,v)=>[u,vmap(v)],shade:(u,v)=>{let s=1-.28*Math.pow(clamp((v-.955)/.045,0,1),2);if(ribs)s*=.8+.2*Math.pow(.5+.5*Math.cos((u-.5)*TAU*ribs),.6);return s}})});
+  if(G.ty!=='single'){const tk=ribs?.5:.62; /* cut paper edges give the sleeve real thickness */
+    parts.push({m:'edge',g:surf((u,v,o)=>P(u,0,o,tk*(1-v)),nu,1)},{m:'edge',g:surf((u,v,o)=>P(u,1,o,tk*v),nu,1)},{m:'edge',g:surf((u,v,o)=>P(u,1-v,o,tk),nu,3,{shade:()=>.5})})}
+  parts.push({m:'edge',g:(()=>{const r=(v,k)=>lerp(rbz,rt,v)+(ribs?G.rip*Math.pow(.5+.5*Math.cos(Math.PI*ribs),.85):0)+k*step,m=9;return surf((u,v,o)=>{const x=r(v,1-u)/10;o[0]=0;o[1]=lerp(y0,y1,v)/10;o[2]=-x},1,m)})()});
+  return parts;
+}
+function buildLid(G){
+  const R=G.top/2,h=G.h,k=clamp(R/40,.62,1.15),o=R+.75,a=R-3.2*k,parts=[];
+  const top=h+11*k,P=round([[o-.9,h-6.2*k],[o+.75,h-6.2*k,.3],[o+.75,h-4.9*k,.4],[o-.1,h-4.4*k,.5],[o+.35,h-.2,.8],[o-.3,h+1.5*k,.9],[a+1.1,h+1.7*k,.8],[a,top-1.5*k,.4],[a-.5,top,1.1],[a-3.1*k,top,.9],[a-4.2*k,top-3.2*k,1],[R*.3,top-3.6*k,1],[0,top-3.6*k]]);
+  parts.push({m:'lid',g:lathe(P,160,(r,y)=>r<a-3.4*k?.86:Math.abs(y-(h+1.6*k))<.4&&r<o-.8?.8:1)});
+  /* sip hole and vent, sunk dark openings on the raised ring and the deck */
+  const hole=(z,y,w,d)=>{const s=[];for(let i=0;i<8;i++){const q=1-i/7;s.push([q,y])}const g=lathe(s.map(([q])=>[q*10,0]),48,(r)=>r>9?.5:.25);g.scale(w/10,1,d/10);g.translate(0,y/10,z/10);return g};
+  parts.push({m:'hole',g:hole(a-1.75*k,top+.06,6*k,1.15*k)},{m:'hole',g:hole(-(R*.55),top-3.35*k,.8*k,.8*k)});
+  return{parts,top};
+}
+
+/* ───────────── 3D engine ───────────── */
+const SMALL=Math.min(innerWidth,innerHeight)<600||matchMedia('(pointer:coarse)').matches,CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+class Engine{
+  constructor(canvas){
+    this.c=canvas;const r=this.r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+    r.toneMapping=THREE.NeutralToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.setClearColor(0,0);
+    this.maxTex=Math.min(r.capabilities.maxTextureSize,SMALL?4096:8192);this.live=SMALL?2048:4096;
+    this.scene=new THREE.Scene;this.cam=new THREE.PerspectiveCamera(26,1,1,400);
+    this.ctl=new OrbitControls(this.cam,canvas);Object.assign(this.ctl,{enableDamping:!CALM,dampingFactor:.08,enablePan:false,rotateSpeed:.8,zoomSpeed:.8});
+    this.ctl.addEventListener('change',()=>this.dirty=true);this.ctl.addEventListener('start',()=>{this.tw=null;this.drag=true});this.ctl.addEventListener('end',()=>{this.drag=false;this.sync()});
+    this.stage=new THREE.Group;this.scene.add(this.stage);
+    this.lights();this.grain();
+    this.floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({color:0x1d140b}));this.floor.rotation.x=-Math.PI/2;this.floor.receiveShadow=true;this.scene.add(this.floor);
+    const b=mk(256,256),g=b.getContext('2d'),q=g.createRadialGradient(128,128,20,128,128,128);q.addColorStop(0,'rgba(20,13,6,1)');q.addColorStop(.62,'rgba(20,13,6,.55)');q.addColorStop(.8,'rgba(20,13,6,.16)');q.addColorStop(1,'rgba(20,13,6,0)');g.fillStyle=q;g.fillRect(0,0,256,256);this.blobT=new THREE.CanvasTexture(b);
+    this.mats={};this.tex=new Map;this.cups=[];this.parts=null;this.spin=0;this.keys={};this.dirty=true;this.last=0;this.dist=30;
+    const loop=n=>{this.raf=requestAnimationFrame(loop);this.tick(n)};this.raf=requestAnimationFrame(loop);
+    new ResizeObserver(()=>this.resize()).observe(canvas.parentElement);
+  }
+  lights(){
+    /* a small photo studio: warm walls, a large key softbox, strip fill and overhead bank */
+    const s=new THREE.Scene,box=(w,h,d,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+    s.background=new THREE.Color(.62,.605,.585);
+    box(12,12,.1,-10,5,8,'#fffaf3',3.3);box(2.5,12,.1,12,3,4,'#fffdf9',3.4);box(12,12,.1,0,13,0,'#ffffff',1.7);box(3,9,.1,8,4,-11,'#ffffff',2.4);box(40,40,.1,0,-9,0,'#e4d9c8',.5);box(12,9,.1,3,3,14,'#fffdf9',1.25);
+    const p=new THREE.PMREMGenerator(this.r);this.scene.environment=p.fromScene(s,.025).texture;p.dispose();
+    /* key light split into jittered copies: overlapping shadows give a soft penumbra */
+    this.key=[];const n=SMALL?4:8;for(let i=0;i<n;i++){const l=new THREE.DirectionalLight(0xfff3e4,1);l.castShadow=true;l.shadow.mapSize.setScalar(1024);l.shadow.bias=-.0008;l.shadow.normalBias=.06;l.shadow.radius=4.5;this.scene.add(l,l.target);this.key.push(l)}
+  }
+  grain(){const n=512,c=mk(n,n),g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,n,n);
+    let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    for(let i=0;i<5200;i++){const x=R()*n,y=R()*n,a=R()*7,l=3+R()*13,v=R()>.5?255:0;g.strokeStyle=`rgba(${v},${v},${v},${.05+R()*.09})`;g.lineWidth=.6+R();for(const ox of[0,-n,n])for(const oy of[0]){g.beginPath();g.moveTo(x+ox,y+oy);g.quadraticCurveTo(x+ox+Math.cos(a)*l*.6+2,y+oy+Math.sin(a)*l*.5,x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l);g.stroke()}}
+    const x=this.grainT=new THREE.CanvasTexture(c);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.channel=1;x.anisotropy=8}
+  resize(){const p=this.c.parentElement,w=p.clientWidth,h=p.clientHeight;if(!w||!h||this.busy)return;this.r.setPixelRatio(Math.min(devicePixelRatio||1,SMALL?2:2));this.r.setSize(w,h,false);const was=this.asp;this.asp=w/h;this.cam.aspect=this.asp;this.cam.updateProjectionMatrix();if(!was&&this.box)this.fit(true);else if(this.box&&Math.abs(was-this.asp)>.01){const k=this.dist/this.fd;this.fd=this.fitDist();this.setDist(this.fd*k)}this.dirty=true;this.draw()}
+  setDist(d){this.dist=d;const v=this.cam.position.clone().sub(this.ctl.target).setLength(d);this.cam.position.copy(this.ctl.target).add(v);this.ctl.update()}
+  mat(k,make){return this.mats[k]||(this.mats[k]=make())}
+  update(S){
+    const G=geo(S);this.S=S;this.G=G;
+    const layouts=this.arrange(S,G),ds=layouts.map((l,i)=>this.designFor(S,i,l));
+    const shape=JSON.stringify([S.size,S.type,spec(S),S.ov,S.layout,S.count,S.stackN,S.gap,S.tilt,S.lift,S.lid,ds.map(d=>[d?.id,d?.art.map==='true'])]);
+    const look=JSON.stringify([S.paper,S.inner,S.base,S.lidc,S.finish]);
+    const lk=JSON.stringify([S.bg,S.falloff,S.light,S.shadow,S.ldir,S.layout,S.lift]);
+    if(shape!==this.keys.shape){const refit=!this.keys.shape||this.keys.lay!==S.layout+S.size+S.type+S.lid+S.count+S.stackN;this.keys.shape=shape;this.keys.lay=S.layout+S.size+S.type+S.lid+S.count+S.stackN;this.build(S,G,layouts,ds);this.keys.light='';if(refit)this.fit()}
+    if(look!==this.keys.look){this.keys.look=look;this.paint(S)}
+    this.cups.forEach((c,i)=>c.art.map=this.texture(ds[i],S,G));
+    for(const id of[...this.tex.keys()])if(!ds.some(d=>d&&d.id===id)){this.tex.get(id).t.dispose();this.tex.delete(id)}
+    if(lk!==this.keys.light){this.keys.light=lk;this.relight(S)}
+    if(S.fov!==this.cam.fov){const f=this.fd?this.dist/this.fd:1;this.cam.fov=S.fov;this.cam.updateProjectionMatrix();this.fd=this.fitDist();if(this.box)this.setDist(this.fd*f)}
+    this.dirty=true;
+  }
+  designFor(S,i,l){const id=S.slots[i];const d=id&&S.designs.find(x=>x.id===id);if(d)return d;const a=Math.max(0,S.designs.findIndex(x=>x.id===S.active));return S.layout==='multi'?S.designs[(a+i)%S.designs.length]:S.designs[a]}
+  arrange(S,G){
+    const D=G.top/10*1.02,g=S.gap/100,o=[];const L=S.layout;
+    if(L==='pair')o.push({x:-D*.58*g,z:.6,r:.12},{x:D*.58*g,z:-D*.18*g,r:Math.PI});
+    else if(L==='multi'){const n=S.count;for(let i=0;i<n;i++){const k=i-(n-1)/2;o.push({x:k*D*1.12*g,z:-Math.abs(k)*D*.14*g,r:-k*.16})}}
+    else if(L==='stack'){const sl=(G.rw-G.rb)/G.h,out=WALL[G.ty][1]+G.rip+1,st=Math.max(G.h*.095,out/sl)/10;o.push({x:D*.62*g,z:D*.35*g,r:.15});for(let i=0;i<S.stackN;i++)o.push({x:-D*.55*g,z:-D*.12*g,y:i*st,r:0,nest:true})}
+    else if(L==='float')o.push({float:true,tilt:13,r:0,y:S.lift/10});
+    else if(L==='tilt')o.push({tilt:S.tilt,r:0});
+    else o.push({r:0});
+    return o;
+  }
+  build(S,G,ls,ds){
+    this.stage.traverse(o=>{o.geometry&&!o.userData.keep&&o.geometry.dispose()});this.stage.clear();
+    this.cups.forEach(c=>c.art.dispose());this.cups=[];
+    const cache={},lid=S.lid?buildLid(G):null,M=this.materials();
+    ls.forEach((l,i)=>{
+      const log=ds[i]?.art.map==='true',P=cache[log]||(cache[log]=buildParts(G,S.ov,log)),hold=new THREE.Group,turn=new THREE.Group,art=M.art.clone();art.bumpMap=this.grainT;
+      const useLid=lid&&S.layout!=='top'&&(!l.nest||i===ls.length-1)&&!(S.layout==='stack'&&l.nest);
+      for(const p of[...P,...(useLid?lid.parts:[])]){const m=new THREE.Mesh(p.g,p.m==='art'?art:M[p.m]);m.name=p.m;m.castShadow=p.m!=='hole'&&p.m!=='edge';m.receiveShadow=true;turn.add(m)}
+      turn.rotation.y=l.r;hold.add(turn);
+      const th=(l.tilt||0)*Math.PI/180;let low=0;if(th){low=Infinity;for(const[r,y]of[[G.rb,0],[G.top/2,G.h],[G.rbz+G.rip,G.y(G.sb)],[G.top/2+1.5,useLid?lid.top-8:G.h]])low=Math.min(low,(y*Math.cos(th)-r*Math.sin(th))/10)}
+      hold.rotation.z=-th;hold.position.set(l.x||0,(l.y||0)-low,l.z||0);
+      if(th){hold.rotation.order='YXZ';const mx=Math.sin(th)*G.h/20;hold.position.x-=mx}
+      this.stage.add(hold);
+      if(!l.nest||!l.y){const f=!!l.float,b=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:this.blobT,transparent:true,depthWrite:false,toneMapped:false}));b.name='blob';b.rotation.x=-Math.PI/2;
+        const lying=th>1,s=(f?G.bot*1.9:G.bot*1.32)/10;b.scale.set(th&&!f?s*(lying?1.5:.62):s,s*(lying?.7:th&&!f?.8:1),1);b.position.set((l.x||0)+(th&&!f?(-Math.sin(th)*G.h/20+Math.cos(th)*G.rb/10*.75+(lying?G.h/20:0)):0),.012+i*.001,l.z||0);b.userData.k=f?clamp(.42-S.lift/300,.12,.42):th?.6:.95;this.stage.add(b)}
+      this.cups.push({turn,hold,art,r:l.r,float:l.float,y:hold.position.y});
+    });
+    const H=(lid&&S.layout!=='top'?lid.top:G.h)/10;this.box=new THREE.Box3;this.cups.forEach(c=>{c.hold.updateWorldMatrix(true,true);this.box.expandByObject(c.hold)});
+    if(ls[0].float)this.box.min.y=Math.max(0,this.box.min.y*.35);
+    this.ext=this.box.getSize(new THREE.Vector3).length();this.H=H;this.paint(S);
+  }
+  materials(){const p=(o={})=>new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.8,...o});
+    return this.mats.art?this.mats:(this.mats={art:p(),inner:p({bumpMap:this.grainT}),base:p({bumpMap:this.grainT}),board:p({bumpMap:this.grainT}),edge:p({roughness:.95,side:THREE.DoubleSide}),lid:p({roughness:.36,clearcoat:.25,clearcoatRoughness:.3}),hole:new THREE.MeshStandardMaterial({color:0x050403,roughness:1,side:THREE.DoubleSide})})}
+  paint(S){const M=this.materials(),gl=S.finish==='gloss';
+    M.inner.color.set(S.inner);M.base.color.set(S.base);M.board.color.set(S.paper);M.edge.color.set(S.paper);M.lid.color.set(S.lidc);
+    M.inner.roughness=.52;M.inner.bumpScale=.25;M.inner.clearcoat=.12;M.inner.clearcoatRoughness=.4;
+    for(const m of[...this.cups.map(c=>c.art),M.base,M.board]){m.roughness=gl?.42:.86;m.clearcoat=gl?.85:0;m.clearcoatRoughness=gl?.13:0;m.bumpScale=gl?.18:.75;m.sheen=0;m.needsUpdate=true}}
+  texture(d,S,G,wide){
+    if(!d)return null;const w=wide||this.live,k=JSON.stringify([d.art,G.W,G.H,G.ratio,G.cover,S.paper,S.toBleed&&S.bleed,w,SRC.has(d.id)]);let e=this.tex.get(d.id);
+    if(e&&e.k===k)return e.t;
+    const ppm=w/G.W;let cv=compose(e&&!e.two?e.t.image:mk(1,1),d,G,S,ppm,0,0,S.paper);const two=G.cover!==1;
+    if(two){const f=mk(w,cv.height),g=f.getContext('2d');g.fillStyle=S.paper;g.fillRect(0,0,f.width,f.height);const nw=w*G.cover;g.imageSmoothingQuality='high';g.drawImage(cv,(w-nw)/2,0,nw,cv.height);cv=f}
+    if(e&&e.t.image===cv&&e.w===cv.width&&e.h===cv.height)e.t.needsUpdate=true;
+    else{e?.t.dispose();const x=new THREE.CanvasTexture(cv);x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=this.r.capabilities.getMaxAnisotropy();x.wrapS=THREE.RepeatWrapping;e={t:x}}
+    Object.assign(e,{k,two,w:cv.width,h:cv.height});this.tex.set(d.id,e);return e.t;
+  }
+  relight(S){
+    const L=S.light/100,sh=S.shadow/100,n=this.key.length,a=S.ldir*Math.PI/180,c=this.box?this.box.getCenter(new THREE.Vector3):new THREE.Vector3(0,5,0),R=(this.ext||14)*.75;
+    this.scene.environmentIntensity=.82*L;this.scene.environmentRotation.y=(S.ldir+40)*Math.PI/180;
+    this.key.forEach((l,i)=>{const j=(i/n)*TAU,s=n>1?(i%2?.2:.09):0,aa=a+Math.cos(j)*s,el=.86+Math.sin(j)*s*.8,d=60;l.intensity=.75*L/n;l.target.position.copy(c);l.position.set(c.x+Math.sin(aa)*Math.cos(el)*d,c.y+Math.sin(el)*d,c.z+Math.cos(aa)*Math.cos(el)*d);const q=l.shadow.camera;q.left=q.bottom=-R*1.7;q.right=q.top=R*1.7;q.near=5;q.far=140;q.updateProjectionMatrix()});
+    this.floor.material.opacity=sh*.5;this.stage.children.forEach(o=>{if(o.name==='blob')o.material.opacity=Math.min(1,sh*1.25)*o.userData.k});
+    this.cups.forEach(c=>c.turn.children.forEach(m=>m.receiveShadow=sh>0));
+    /* backdrop */
+    const b=mk(512,512),g=b.getContext('2d'),col=new THREE.Color(S.bg);g.fillStyle=S.bg;g.fillRect(0,0,512,512);
+    if(S.falloff){const lum=(col.r+col.g+col.b)/3,q=g.createRadialGradient(256+S.ldir*.8,225,30,256,256,400);q.addColorStop(0,`rgba(255,252,246,${lum<.2?.13:.5})`);q.addColorStop(.5,'rgba(255,252,246,0)');q.addColorStop(1,`rgba(30,20,8,${lum<.2?.4:.17})`);g.fillStyle=q;g.fillRect(0,0,512,512)}
+    this.bgT?.dispose();this.bgT=new THREE.CanvasTexture(b);this.bgT.colorSpace=THREE.SRGBColorSpace;this.scene.background=this.bgT;
+  }
+  fitDist(){const s=this.box.getSize(new THREE.Vector3),v=this.cam.fov*Math.PI/360,h=Math.atan(Math.tan(v)*(this.asp||1)),w=Math.hypot(s.x,s.z*.6);return Math.max(s.y/2/Math.tan(v),w/2/Math.tan(h))*1.17+s.z*.4}
+  fit(now){if(!this.box)return;this.ctl.target.copy(this.box.getCenter(new THREE.Vector3));this.fd=this.fitDist();this.ctl.minDistance=this.fd*.3;this.ctl.maxDistance=this.fd*2.4;this.dist=this.fd;const S=this.S;this.look(S.layout==='top'?0:S.az,S.layout==='top'?89:S.el,true)}
+  look(az,el,now){el=clamp(el,-89.5,89.5);const e=this.ctl.target,p=this.cam.position,v=p.clone().sub(e),d0=v.length()||this.dist,to={az:az*Math.PI/180,el:el*Math.PI/180,d:this.dist};
+    const from={az:Math.atan2(v.x,v.z),el:Math.asin(clamp(v.y/d0,-1,1)),d:d0};while(to.az-from.az>Math.PI)to.az-=TAU;while(from.az-to.az>Math.PI)to.az+=TAU;
+    if(now||CALM){this.tw=null;this.pose(to)}else this.tw={from,to,t0:performance.now()}}
+  pose(q){this.cam.position.set(Math.sin(q.az)*Math.cos(q.el),Math.sin(q.el),Math.cos(q.az)*Math.cos(q.el)).multiplyScalar(q.d).add(this.ctl.target);this.cam.lookAt(this.ctl.target);const dm=this.ctl.enableDamping;this.ctl.enableDamping=false;this.ctl.update();this.ctl.enableDamping=dm;this.dirty=true}
+  sync(){const v=this.cam.position.clone().sub(this.ctl.target);this.dist=v.length();this.onCam?.(Math.round(Math.atan2(v.x,v.z)*180/Math.PI),Math.round(Math.asin(clamp(v.y/this.dist,-1,1))*180/Math.PI))}
+  zoom(k){this.setDist(clamp(this.cam.position.distanceTo(this.ctl.target)*k,this.ctl.minDistance,this.ctl.maxDistance));this.dirty=true}
+  turn(rad){this.cups.forEach(c=>c.turn.rotation.y=c.r+rad)}
+  tick(n){
+    if(this.busy||!this.S)return;const dt=Math.min(.1,(n-this.last)/1000);this.last=n;const S=this.S;
+    if(this.hidden)return;
+    if(this.tw){const k=clamp((n-this.tw.t0)/650,0,1),e=1-Math.pow(1-k,3),{from:a,to:b}=this.tw;this.pose({az:lerp(a.az,b.az,e),el:lerp(a.el,b.el,e),d:lerp(a.d,b.d,e)});if(k===1){this.tw=null}}
+    if(S.auto){this.spin=(this.spin+dt*S.speed/100*2)%TAU;this.dirty=true}
+    const f=this.cups[0]?.float&&S.auto&&!CALM;if(f)this.cups[0].hold.position.y=this.cups[0].y+Math.sin(n/900)*.18;
+    this.ctl.update();if(this.dirty){this.dirty=false;this.draw()}
+  }
+  draw(){if(!this.S)return;this.turn(this.spin+this.S.spin*Math.PI/180);this.r.render(this.scene,this.cam)}
+  /* ── offscreen rendering ── */
+  frameSize(S,long){const A=S.ratio==='view'?this.asp:{'1:1':1,'4:5':.8,'16:9':16/9,'9:16':9/16,'3:2':1.5}[S.ratio];const m=Math.min(long,this.r.capabilities.maxTextureSize);const w=A>=1?m:m*A,h=A>=1?m/A:m;return[Math.round(w/2)*2,Math.round(h/2)*2]}
+  begin(w,h){this.busy=true;this.sv={f:this.cam.fov};this.r.setPixelRatio(1);this.r.setSize(w,h,false);const A=w/h;if(A>this.asp)this.cam.fov=2*Math.atan(Math.tan(this.cam.fov*Math.PI/360)*this.asp/A)*180/Math.PI;this.cam.aspect=A;this.cam.updateProjectionMatrix()}
+  end(){this.cam.fov=this.sv.f;this.busy=false;this.scene.background=this.bgT;this.floor.visible=true;this.stage.children.forEach(o=>{if(o.name==='blob')o.visible=true});this.cam.aspect=this.asp;this.cam.updateProjectionMatrix();this.cups.forEach((c,i)=>c.art.map=this.texture(this.designFor(this.S,i),this.S,this.G));this.resize()}
+  sharpen(){this.cups.forEach((c,i)=>{c.art.map=this.texture(this.designFor(this.S,i),this.S,this.G,this.maxTex)})}
+  async still({transparent,type='image/png',keep}){
+    const[w,h]=this.frameSize(this.S,this.S.q);this.begin(w,h);
+    try{this.sharpen();if(transparent){this.scene.background=null;this.floor.visible=keep;this.stage.children.forEach(o=>{if(o.name==='blob')o.visible=keep})}
+      this.draw();const c=mk(w,h);c.getContext('2d').drawImage(this.c,0,0);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('image too large')),type,.95))}
+    finally{this.end()}
+  }
+  async video(on){
+    const S=this.S,sz={'1:1':[1080,1080],'4:5':[1080,1350],'16:9':[1920,1080],'9:16':[1080,1920],'3:2':[1620,1080]}[S.ratio]||this.frameSize(S,1600),[w,h]=sz.map(v=>Math.round(v/2)*2),fps=30,n=S.secs*fps,s0=this.spin;
+    let cfg=null;if('VideoEncoder'in window)for(const codec of['avc1.640033','avc1.4d0033','avc1.42e033','avc1.42001f']){const q={codec,width:w,height:h,bitrate:14e6,framerate:fps};try{if((await VideoEncoder.isConfigSupported(q)).supported){cfg=q;break}}catch{}}
+    this.begin(w,h);
+    try{
+      if(cfg){
+        const{Muxer,ArrayBufferTarget}=await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs');
+        const mux=new Muxer({target:new ArrayBufferTarget,video:{codec:'avc',width:w,height:h},fastStart:'in-memory'});let er;
+        const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>er=e});enc.configure(cfg);
+        for(let i=0;i<n;i++){if(er)throw er;if(on(i/n)===false){enc.close();return null}this.spin=s0+i/n*TAU;this.draw();const f=new VideoFrame(this.c,{timestamp:i*1e6/fps,duration:1e6/fps,alpha:'discard'});enc.encode(f,{keyFrame:i%60===0});f.close();const tq=performance.now();while(!er&&enc.encodeQueueSize>4){if(performance.now()-tq>2e4)throw new Error('the video encoder stopped responding');await new Promise(r=>setTimeout(r,4))}await new Promise(r=>setTimeout(r))}
+        await enc.flush();if(er)throw er;enc.close();mux.finalize();return{blob:new Blob([mux.target.buffer],{type:'video/mp4'}),ext:'mp4'};
+      }
+      /* no H.264 encoder: record in real time */
+      if(!this.c.captureStream||!window.MediaRecorder)throw new Error('this browser cannot encode video');
+      const type=['video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!type)throw new Error('this browser cannot encode video');
+      const rec=new MediaRecorder(this.c.captureStream(fps),{mimeType:type,videoBitsPerSecond:14e6}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);const done=new Promise(r=>rec.onstop=r);
+      this.draw();rec.start(200);const t0=performance.now();let k=0,ok=true;while(k<1){k=Math.min(1,(performance.now()-t0)/(S.secs*1000));if(on(k)===false){ok=false;break}this.spin=s0+k*TAU;this.draw();await new Promise(requestAnimationFrame)}
+      rec.stop();await done;return ok?{blob:new Blob(ch,{type}),ext:type.includes('mp4')?'mp4':'webm'}:null;
+    }finally{this.spin=s0;this.end()}
+  }
+  async glb(){
+    const g=new THREE.Group;g.name='Cup by SBM';g.scale.setScalar(.01);const mc=new Map;this.draw();
+    this.cups.forEach((c,i)=>{const h=c.hold.clone(true);h.name='Cup '+(i+1);h.traverse(o=>{if(!o.isMesh)return;let m=mc.get(o.material);if(!m){m=o.material.clone();m.bumpMap=null;m.name=o.name+(o.name==='art'?i+1:'');mc.set(o.material,m)}o.material=m});g.add(h)});
+    g.updateMatrixWorld(true);const buf=await new GLTFExporter().parseAsync(g,{binary:true,maxTextureSize:4096});return new Blob([buf],{type:'model/gltf-binary'});
+  }
+}
+
+/* ───────────── Print sheet: fan or flat, all in mm ───────────── */
+const CLR={cut:'#d4145a',bleed:'#0b7fab',safe:'#3f7d20',seam:'#15120f'};
+/* map print-rectangle mm (x from centre, y from top edge) to sheet mm */
+function mapper(G,fan){
+  if(!fan)return{P:(x,y)=>[x,y],phys:(y)=>y};
+  return{P:(x,y)=>{const a=x/G.R1,R=G.R1-y;return[R*Math.sin(a),G.R1-R*Math.cos(a)]},phys:y=>y};
+}
+/* true-shape artwork is spaced logarithmically along the wall; convert to physical mm */
+const physY=(G,y,log)=>log?G.R1-G.R1*Math.pow(G.ratio,y/G.H):y;
+const flatY=(G,y,log)=>log?Math.log(Math.max(.01,(G.R1-y)/G.R1))/Math.log(G.ratio)*G.H:y;
+function outline(G,M,x0,x1,y0,y1){const o=[],n=72;for(let i=0;i<=n;i++)o.push(M.P(lerp(x0,x1,i/n),y0));for(let i=n;i>=0;i--)o.push(M.P(lerp(x0,x1,i/n),y1));return o}
+const xs=(S,G)=>S.oside==='right'?[-G.W/2,G.W/2+S.ov]:[-G.W/2-S.ov,G.W/2];
+function sheetBox(S,G,pad){const M=mapper(G,S.sheet==='fan'),[a,b]=xs(S,G),B=S.bleed,p=outline(G,M,a-B,b+B,-B,G.H+B);const X=p.map(q=>q[0]),Y=p.map(q=>q[1]);return{x:Math.min(...X)-pad,y:Math.min(...Y)-pad,w:Math.max(...X)-Math.min(...X)+2*pad,h:Math.max(...Y)-Math.min(...Y)+2*pad}}
+const pathOn=(g,p)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath()};
+/* paint the artwork (with bleed) in sheet mm; g is already scaled to mm */
+function paintArt(g,d,S,G,ppm,M){
+  const fan=S.sheet==='fan',B=S.bleed,bx=B+S.ov,log=fan&&d.art.map==='true';
+  let c=compose(mk(1,1),d,G,S,ppm,bx,B,S.paper);const cw=c.width,ch=c.height,tw=G.W+2*bx,hh=G.H+2*B;
+  g.save();const[a,b]=xs(S,G);pathOn(g,outline(G,M,a-B,b+B,-B,G.H+B));g.clip();g.imageSmoothingQuality='high';
+  if(!fan)g.drawImage(c,-tw/2,-B,tw,hh);
+  else{
+    if(log){const o=mk(cw,ch),q=o.getContext('2d');q.fillStyle=S.paper;q.fillRect(0,0,cw,ch);for(let j=0;j<ch;j+=2){const y0=(flatY(G,j/ppm-B,1)+B)*ppm,y1=(flatY(G,(j+2)/ppm-B,1)+B)*ppm,a0=clamp(y0,0,ch-.01),a1=clamp(y1,a0+.01,ch);q.drawImage(c,0,a0,cw,a1-a0,0,j,cw,2.4)}c=o}
+    const n=clamp(Math.ceil(cw/3),200,1600),sw=cw/n,dw=tw/n;
+    for(let i=0;i<n;i++){const x=(i+.5)*dw-tw/2;g.save();g.translate(0,G.R1);g.rotate(x/G.R1);g.drawImage(c,i*sw,0,Math.min(sw*1.25,cw-i*sw),ch,-dw/2,-G.R1-B,dw*Math.min(1.25,(cw-i*sw)/sw),hh);g.restore()}
+  }
+  g.restore();
+}
+function guides(g,S,G,M,px,chk,log){
+  const[a,b]=xs(S,G),B=S.bleed,s=S.safe,lw=px,F="'Instrument Sans','IBM Plex Sans Arabic',sans-serif",line=(p,c,dash,w=1.5)=>{g.strokeStyle=c;g.lineWidth=w*lw;g.setLineDash((dash||[]).map(v=>v*lw));pathOn(g,p);g.stroke();g.setLineDash([])};
+  const seamX=S.oside==='right'?G.W/2:-G.W/2;
+  if(S.show.seam&&S.ov>0){const[u,v]=S.oside==='right'?[G.W/2,G.W/2+S.ov]:[-G.W/2-S.ov,-G.W/2];g.save();pathOn(g,outline(G,M,u,v,0,G.H));g.fillStyle='rgba(251,248,241,.72)';g.fill();g.clip();g.strokeStyle=CLR.seam;g.lineWidth=.8*lw;g.globalAlpha=.45;for(let y=-S.ov;y<G.H+S.ov;y+=2.5){g.beginPath();g.moveTo(...M.P(u,y));g.lineTo(...M.P(v,y+S.ov));g.stroke()}g.restore();
+    g.setLineDash([7*lw,3*lw,1.5*lw,3*lw]);g.strokeStyle=CLR.seam;g.lineWidth=1.4*lw;for(const x of[-G.W/2,G.W/2]){g.beginPath();g.moveTo(...M.P(x,0));g.lineTo(...M.P(x,G.H));g.stroke()}g.setLineDash([])}
+  if(S.show.bleed&&B>0)line(outline(G,M,a-B,b+B,-B,G.H+B),CLR.bleed,[5,4]);
+  if(S.show.safe&&s>0&&2*s<G.H)line(outline(G,M,-G.W/2+s,G.W/2-s,s,G.H-s),CLR.safe,[3,3]);
+  if(S.show.cut)line(outline(G,M,a,b,0,G.H),CLR.cut,null,2);
+  for(const k of chk?.boxes||[]){const p=outline(G,M,k.x0,k.x1,physY(G,k.y0,log),physY(G,k.y1,log));pathOn(g,p);g.fillStyle='rgba(212,20,90,.16)';g.fill();line(p,CLR.cut,null,2)}
+  if(S.show.dims){
+    g.fillStyle=CLR.seam;g.strokeStyle=CLR.seam;g.lineWidth=lw;g.font=`500 ${13*lw}px ${F}`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';
+    const txt=(s,x,y,r=0)=>{g.save();g.translate(x,y);g.rotate(r);g.fillText(s,0,0);g.restore()},arc=(y,x0,x1)=>{g.beginPath();for(let i=0;i<=60;i++){const q=M.P(lerp(x0,x1,i/60),y);i?g.lineTo(...q):g.moveTo(...q)}g.stroke();for(const x of[x0,x1]){g.beginPath();g.moveTo(...M.P(x,y-6*lw));g.lineTo(...M.P(x,y+6*lw));g.stroke()}};
+    const yT=-B-10*lw,yB=G.H+B+10*lw,rat=S.sheet==='fan'?G.ratio:1;arc(yT,-G.W/2,G.W/2);txt(`${r1(G.W)} mm`,...M.P(0,yT-12*lw));
+    if(S.sheet==='fan'){arc(yB,-G.W/2,G.W/2);txt(`${r1(G.W*rat)} mm`,...M.P(0,yB+12*lw))}
+    const xx=S.oside==='right'?-G.W/2-B-10*lw:G.W/2+B+10*lw,q0=M.P(xx,0),q1=M.P(xx,G.H);g.beginPath();g.moveTo(...q0);g.lineTo(...q1);g.stroke();for(const y of[0,G.H]){g.beginPath();g.moveTo(...M.P(xx-6*lw,y));g.lineTo(...M.P(xx+6*lw,y));g.stroke()}
+    const mid=M.P(xx+(S.oside==='right'?-12*lw:12*lw),G.H/2);txt(`${r1(G.H)} mm`,...mid,Math.atan2(q1[1]-q0[1],q1[0]-q0[0])-Math.PI);
+    if(S.show.seam&&S.ov>0){const ox=S.oside==='right'?G.W/2+S.ov/2:-G.W/2-S.ov/2,p=M.P(ox,G.H/2),a0=M.P(ox,0),a1=M.P(ox,G.H);g.direction=LANG==='ar'?'rtl':'ltr';txt(`${t('sheetSeam')} · ${t('sheetOv')} ${S.ov} mm`,...p,Math.atan2(a1[1]-a0[1],a1[0]-a0[0])-Math.PI)}
+  }
+}
+let TPL=null; /* supplier overlay image */
+function drawSheet(g,S,G,d,ppm,px,{chk,marks=true}={}){
+  const M=mapper(G,S.sheet==='fan'),log=S.sheet==='fan'&&d?.art.map==='true';
+  if(d)paintArt(g,d,S,G,ppm,M);
+  if(marks&&TPL){const[a,b]=xs(S,G),p=outline(G,M,a,b,0,G.H),X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x=Math.min(...X),y=Math.min(...Y);g.globalAlpha=S.tplA/100;g.drawImage(TPL.img,x,y,Math.max(...X)-x,Math.max(...Y)-y);g.globalAlpha=1}
+  if(marks)guides(g,S,G,M,px,chk,log);
+}
+
+/* ───────────── Print checks ───────────── */
+let qrLib;const loadQR=()=>qrLib||(qrLib=new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=()=>r(window.jsQR);s.onerror=()=>r(null);document.head.append(s)}));
+async function check(S,d){
+  const G=geo(S),out=[],boxes=[];if(!d||!SRC.has(d.id))return{list:out,boxes};
+  const add=(k,sev,v)=>out.push({k,sev,v}),z=artSize(d,G,S),s=SRC.get(d.id);
+  const diff=G.W-G.circ;if(Math.abs(diff)/G.circ>=.03)add('c_width','w',{n:r1(Math.abs(diff)),d:t(diff>0?'wider':'narrower'),c:r1(G.circ)});
+  if(G.tall)add('c_tall','w');
+  if(!s.vector&&!s.sample){const dpi=Math.round(s.w/(z.w/25.4));if(dpi<200)add('c_dpi','w',{n:dpi})}
+  /* look for separate high-contrast elements (letters, marks, codes) near an edge, in the composed print */
+  const q=3,b=Math.max(1,S.bleed),c=compose(mk(1,1),d,G,S,q,b,b,null),w=c.width,h=c.height,D=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const pr=parseInt(S.paper.slice(1),16),pc=[pr>>16,pr>>8&255,pr&255],A=(y)=>{let n=0;for(let x=0;x<w;x++)if(D[(y*w+x)*4+3]>128)n++;return n/w};
+  const bp=Math.round(b*q);
+  if(S.bleed>0&&((A(bp+2)>.5&&A(1)<.4)||(A(h-bp-3)>.5&&A(h-2)<.4)))add('c_bleed','w');
+  const v=(i,n)=>{const a=D[i+3]/255;return D[i+n]*a+pc[n]*(1-a)},E=new Uint8Array(w*h);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;let m=0;for(let n=0;n<3;n++)m=Math.max(m,Math.abs(v(i+4,n)-v(i-4,n)),Math.abs(v(i+w*4,n)-v(i-w*4,n)));if(m>64)E[y*w+x]=1}
+  const gr=4,X=new Uint8Array(w*h),Y2=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(E[y*w+x])for(let k=Math.max(0,x-gr);k<=Math.min(w-1,x+gr);k++)X[y*w+k]=1;
+  for(let x=0;x<w;x++)for(let y=0;y<h;y++)if(X[y*w+x])for(let k=Math.max(0,y-gr);k<=Math.min(h-1,y+gr);k++)Y2[k*w+x]=1;
+  let near=0,cut=0,seam=0,big=0;const st=[];
+  for(let i=0;i<w*h;i++)if(Y2[i]===1){let x0=w,x1=0,y0=h,y1=0,n=0;st.push(i);Y2[i]=2;while(st.length){const j=st.pop(),x=j%w,y=j/w|0;n++;if(E[j]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}for(const k of[x>0?j-1:-1,x<w-1?j+1:-1,j-w,j+w])if(k>=0&&k<w*h&&Y2[k]===1){Y2[k]=2;st.push(k)}}
+    const B={x0:x0/q-b-G.W/2,x1:(x1+1)/q-b-G.W/2,y0:y0/q-b,y1:(y1+1)/q-b},bw=B.x1-B.x0,bh=B.y1-B.y0;
+    if(bw<1.2&&bh<1.2)continue;if(bw>G.W*.45||(bh>G.H*.9&&bw>12)){if(B.y0<S.safe||B.y1>G.H-S.safe)big++;continue}if(bh>G.H*.9&&bw<2.5)continue;if(bw>G.W*.2&&bh<1.2)continue;
+    if(B.x1<-G.W/2||B.x0>G.W/2||B.y1<0||B.y0>G.H)continue;
+    const cy=B.y0<0||B.y1>G.H,cx=B.x0<-G.W/2||B.x1>G.W/2,ny=B.y0<S.safe||B.y1>G.H-S.safe,nx=B.x0<-G.W/2+S.safe||B.x1>G.W/2-S.safe;
+    if(cy)cut++;else if(cx||nx)seam++;else if(ny)near++;else continue;boxes.push(B)}
+  const many=boxes.length>4&&Math.max(...boxes.map(k=>k.y1-k.y0))>9;if(many){boxes.length=0;big++}else{if(cut)add('c_cut','w',{n:cut});if(near)add('c_near','w',{n:near,s:S.safe});if(seam)add('c_seam','w',{n:seam})}
+  if(big)add('c_busy','n');
+  const js=await loadQR();if(js){const k=6,o=compose(mk(1,1),d,G,S,Math.min(k,1500/G.W),0,0,S.paper),kk=o.width/G.W;const I=o.getContext('2d').getImageData(0,0,o.width,o.height),r=js(I.data,o.width,o.height);
+    if(r){const L=r.location,ps=[L.topLeftCorner,L.topRightCorner,L.bottomLeftCorner,L.bottomRightCorner],px=ps.map(p=>p.x/kk),py=ps.map(p=>p.y/kk),B={x0:Math.min(...px)-G.W/2,x1:Math.max(...px)-G.W/2,y0:Math.min(...py),y1:Math.max(...py)},sz=Math.round(Math.min(B.x1-B.x0,B.y1-B.y0));
+      const bad=B.x0<-G.W/2+S.safe||B.x1>G.W/2-S.safe||B.y0<S.safe||B.y1>G.H-S.safe;if(bad){out.unshift({k:'c_qr',sev:'w'});boxes.push(B)}if(sz<15)add('c_qrs','w',{n:sz});if(!bad&&sz>=15)add('c_qrok','k',{n:sz})}}
+  if(!out.some(o=>o.sev==='w'&&/c_(cut|near|seam|qr)$/.test(o.k))&&!many)add('c_ok','k');
+  return{list:out,boxes};
+}
+
+/* ───────────── Files ───────────── */
+const CRC=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;T[n]=c}return(b)=>{let c=-1;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0}})();
+async function zip(name,blob){
+  const D=new Uint8Array(await blob.arrayBuffer()),N=new TextEncoder().encode(name),crc=CRC(D),h=(sig,central)=>{const v=new DataView(new ArrayBuffer(central?46:30));v.setUint32(0,sig,true);let o=4;if(central){v.setUint16(o,20,true);o+=2}v.setUint16(o,20,true);v.setUint16(o+2,0x800,true);v.setUint16(o+8,0x21,true);v.setUint32(o+10,crc,true);v.setUint32(o+14,D.length,true);v.setUint32(o+18,D.length,true);v.setUint16(o+22,N.length,true);return v.buffer};
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,1,true);e.setUint16(10,1,true);e.setUint32(12,46+N.length,true);e.setUint32(16,30+N.length+D.length,true);
+  return new Blob([h(0x04034b50),N,D,h(0x02014b50,1),N,e.buffer],{type:'application/zip'});
+}
+/* stamp a PNG with its real print resolution */
+async function dpi(blob,d){const b=new Uint8Array(await blob.arrayBuffer()),c=new Uint8Array(21),v=new DataView(c.buffer),p=Math.round(d/.0254);v.setUint32(0,9);c.set([112,72,89,115],4);v.setUint32(8,p);v.setUint32(12,p);c[16]=1;v.setUint32(17,CRC(c.subarray(4,17)));return new Blob([b.subarray(0,33),c,b.subarray(33)],{type:'image/png'})}
+const png=(c)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('image too large')),'image/png'));
+async function sheetFile(kind){
+  const S=store.s,G=geo(S),d=active(S),ppm=300/25.4;
+  if(kind==='svg'){
+    const B=sheetBox(S,G,14),M=mapper(G,S.sheet==='fan'),[a,b]=xs(S,G),bl=S.bleed,c=mk(B.w*ppm,B.h*ppm),g=c.getContext('2d');g.scale(ppm,ppm);g.translate(-B.x,-B.y);drawSheet(g,S,G,d,ppm,1/ppm,{marks:false});
+    const P=p=>'M'+p.map(q=>q.map(v=>v.toFixed(3)).join(' ')).join('L')+'Z',ln=(id,p,col,da)=>`<path id="${id}" d="${P(p)}" fill="none" stroke="${col}" stroke-width="0.25"${da?` stroke-dasharray="${da}"`:''}/>`;
+    return new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${B.w.toFixed(3)}mm" height="${B.h.toFixed(3)}mm" viewBox="${[B.x,B.y,B.w,B.h].map(v=>v.toFixed(3)).join(' ')}"><image id="artwork" x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}" href="${c.toDataURL('image/png')}"/>`,
+      ln('bleed',outline(G,M,a-bl,b+bl,-bl,G.H+bl),CLR.bleed,'1.5 1'),ln('safe',outline(G,M,-G.W/2+S.safe,G.W/2-S.safe,S.safe,G.H-S.safe),CLR.safe,'1 1'),ln('cut',outline(G,M,a,b,0,G.H),CLR.cut),
+      `<path id="seam" d="M${M.P(-G.W/2,0)}L${M.P(-G.W/2,G.H)}M${M.P(G.W/2,0)}L${M.P(G.W/2,G.H)}" stroke="${CLR.seam}" stroke-width="0.25" stroke-dasharray="3 1 .5 1" fill="none"/></svg>`],{type:'image/svg+xml'});
+  }
+  const marks=kind==='proof',B=sheetBox(S,G,marks?14:0),c=mk(B.w*ppm,B.h*ppm),g=c.getContext('2d');if(marks){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}
+  g.scale(ppm,ppm);g.translate(-B.x,-B.y);drawSheet(g,S,G,d,ppm,.24,{marks});return dpi(await png(c),300);
+}
+
+/* ───────────── Interface ───────────── */
+const {useState,useEffect,useRef,useReducer,useCallback}=React,html=htm.bind(React.createElement);
+const IC={cup:'M5 4h14M6 4l1.6 16h8.8L18 4M6.6 9.5h10.8',art:'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01',look:'M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11zM9 14a3 3 0 0 0 3 3',scene:'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',print:'M3 9.500C8.500 6 15.500 6 21 9.500L18.500 18c-4-2-9-2-13 0zM12 3v1.500M4.500 4.500l.8 1.300M19.500 4.500l-.8 1.300',export:'M12 15V4M8 8l4-4 4 4M4 14v6h16v-6',
+undo:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',redo:'m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3',plus:'M12 5v14M5 12h14',minus:'M5 12h14',fit:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',rot:'M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500',up:'M12 16V5M7.500 9.500 12 5l4.500 4.500M5 19h14',x:'M6 6l12 12M18 6 6 18',warn:'M12 4 2.500 20h19zM12 10v4.500M12 17.200v.1',ok:'m5 12.500 4.500 4.500L19 7.500',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.1',
+al:'M4 4v16M8 8h11M8 15h7',ac:'M12 4v16M6 8h12M8.500 15h7',ar:'M20 4v16M5 8h11M9 15h7',at:'M4 4h16M8 8v11M15 8v7',am:'M4 12h16M8 6v12M15 8.500v7',ab:'M4 20h16M8 5v11M15 9v7'};
+const I=({n})=>html`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d=${IC[n]}/></svg>`;
+/* accept Arabic digits as typed */
+const num=x=>parseFloat(String(x).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.'));
+const Num=({v,on,min=-1e4,max=1e4,label,id})=>{const[d,sd]=useState(null);const put=x=>{const n=num(x);if(isFinite(n))on(clamp(n,min,max))};
+  return html`<input id=${id} type="text" inputMode="decimal" dir="ltr" aria-label=${label} value=${d??v} onFocus=${e=>e.target.select()} onChange=${e=>{sd(e.target.value);const n=num(e.target.value);if(n>=min&&n<=max)on(n)}} onBlur=${()=>{if(d!==null)put(d);sd(null)}} onKeyDown=${e=>{if(e.key==='Enter')e.target.blur()}}/>`};
+const Slider=({id,label,v,on,min,max,step=1,u=''})=>html`<div class="sl"><label htmlFor=${id}>${label}</label><span class="num"><${Num} v=${v} on=${on} min=${min} max=${max} label=${label}/>${u}</span><input id=${id} type="range" min=${min} max=${max} step=${step} value=${v} style=${{'--p':(v-min)/(max-min)*100+'%'}} onChange=${e=>on(+e.target.value)}/></div>`;
+const Field=({id,label,v,on,min,max,u})=>html`<label class="fld" htmlFor=${id}>${label}<span class="box"><${Num} id=${id} v=${v} on=${on} min=${min} max=${max}/>${u??t('mm')}</span></label>`;
+const Seg=({opts,v,on,label})=>html`<div class="seg" role="group" aria-label=${label}>${opts.map(([k,n])=>html`<button key=${k} class=${v===k?'on':''} aria-pressed=${v===k} onClick=${()=>on(k)}>${n}</button>`)}</div>`;
+const Toggle=({id,label,v,on})=>html`<label class="tg" htmlFor=${id}>${label}<input id=${id} type="checkbox" role="switch" checked=${v} onChange=${e=>on(e.target.checked)}/></label>`;
+const Color=({id,label,v,on,sw})=>html`<div class="fld"><span>${label}</span><div class="sw">${sw.map(c=>html`<button key=${c} class=${v===c?'on':''} style=${{background:c}} aria-label=${label+' '+c} aria-pressed=${v===c} onClick=${()=>on(c)}/>`)}<label title=${t('custom')}><input id=${id} type="color" aria-label=${label+' '+t('custom')} value=${v} onChange=${e=>on(e.target.value)}/></label><code dir="ltr">${v}</code></div></div>`;
+const Sec=({title,act,children})=>html`<section><h2>${title}${act||null}</h2>${children}</section>`;
+const Thumb=({id})=>{const r=useRef();useEffect(()=>{const s=SRC.get(id),c=r.current;if(!s||!c)return;c.width=156;c.height=72;const k=Math.min(156/s.w,72/s.h),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(s.img,(156-s.w*k)/2,(72-s.h*k)/2,s.w*k,s.h*k)},[id]);return html`<canvas ref=${r} aria-hidden="true"/>`};
+const NEU=['#ffffff','#f3ead9','#d9c3a0','#b98d5f','#6b4a32','#1b1917'];
+const useStore=()=>{const[,f]=useReducer(x=>x+1,0);useEffect(()=>{store.subs.add(f);return()=>store.subs.delete(f)},[]);return store.s};
+const setOver=(p,k)=>store.set(S=>({over:{...S.over,[key(S.size,S.type)]:{...(S.over[key(S.size,S.type)]||{}),...p}}}),k);
+const setArt=(p,k)=>store.set(S=>{const id=active(S).id;return{designs:S.designs.map(d=>d.id===id?{...d,art:{...d.art,...p}}:d)}},k);
+
+const Offers=()=>html`<ul class="of">${[['once','onceN',PRICE.cup,''],['sub','subN',PRICE.month,t('month')]].map(([a,b,n,u])=>html`<li key=${a}><span><b>${t(a)}</b><span class="note">${t(b)}</span></span><span><b class="tot" dir="auto">${money(n)}</b> ${u}</span></li>`)}</ul>`;
+
+const Panels={
+cup:({S})=>{const c=spec(S),st=(n,min,max)=>html`<${Field} id=${'f-'+n} label=${t(n)} v=${c[n]} min=${min} max=${max} on=${v=>setOver({[n]:v},n)}/>`,[nm,sn]=useState('');
+  return html`<${Sec} title=${t('size')}><div class="sizes">${OZ.map(o=>{const[a,b,h]=SIZES[o],k=.29,H=h*k,A=a*k/2,B=b*k/2;return html`<button key=${o} class=${S.size===o?'on':''} aria-pressed=${S.size===o} onClick=${()=>store.set({size:o})}><svg width="34" height="52" viewBox="-17 -51 34 52" aria-hidden="true"><path d=${`M${-A} ${-H}H${A}L${B} 0H${-B}Z`}/></svg><span dir="auto">${o} ${t('oz')}</span><span class="note" dir="auto">${money(PRICE.cup)}</span></button>`})}</div></${Sec}>
+  <${Sec} title=${t('type')}><${Seg} label=${t('type')} v=${S.type} on=${v=>store.set({type:v})} opts=${['single','double','ripple'].map(k=>[k,t(k)])}/></${Sec}>
+  <${Sec} title=${t('price')}><${Offers}/></${Sec}>
+  <${Sec} title=${t('supplier')} act=${S.over[key(S.size,S.type)]&&html`<button onClick=${()=>store.set(s=>{const o={...s.over};delete o[key(s.size,s.type)];return{over:o}})}>${t('reset')}</button>`}><p class="note">${t('supNote')}</p><div class="two">${st('top',30,140)}${st('bot',20,Math.max(21,c.top-6))}${st('h',30,260)}</div></${Sec}>
+  <${Sec} title=${t('profiles')}><p class="note">${t('profNote')}</p>${S.profiles.map((p,i)=>html`<div class="row" key=${i}><button class="btn" onClick=${()=>store.set(s=>({size:p.size,type:p.type,over:{...s.over,[key(p.size,p.type)]:p.over},bleed:p.bleed,safe:p.safe,ov:p.ov,oside:p.oside}))}>${p.name}</button><button class="ib" style=${{flex:'none'}} aria-label=${t('remove')+' '+p.name} onClick=${()=>store.set(s=>({profiles:s.profiles.filter((_,j)=>j!==i)}))}><${I} n="x"/></button></div>`)}
+   <form class="row" onSubmit=${e=>{e.preventDefault();if(!nm.trim())return;store.set(s=>({profiles:[...s.profiles,{name:nm.trim(),size:s.size,type:s.type,over:spec(s),bleed:s.bleed,safe:s.safe,ov:s.ov,oside:s.oside}]}));sn('')}}><input id="prof" class="sel" placeholder=${t('profName')} aria-label=${t('profName')} value=${nm} onChange=${e=>sn(e.target.value)}/><button class="btn" style=${{flex:'none'}} disabled=${!nm.trim()}>${t('save')}</button></form></${Sec}>`},
+art:({S,say})=>{const d=active(S);if(!d)return null;const a=d.art,G=geo(S),z=artSize(d,G,S),ex=z&&extent(z,a),A=(k,v)=>setArt({[k]:v},'a-'+k);
+  const lim=Math.round(G.W/2),al=k=>{if(!ex)return;const X=(G.W-ex.w)/2,Y=(G.H-ex.h)/2;setArt({al:{x:-X},ac:{x:0},ar:{x:X},at:{y:-Y},am:{y:0},ab:{y:Y}}[k][k[1]==='l'||k[1]==='c'||k[1]==='r'?'x':'y']===undefined?{}:Object.fromEntries(Object.entries({al:{x:-X},ac:{x:0},ar:{x:X},at:{y:-Y},am:{y:0},ab:{y:Y}}[k]).map(([q,v])=>[q,r1(v)])))};
+  return html`<${Sec} title=${t('upload')}><label class="drop"><${I} n="up"/><b>${t('upload')}</b><span class="note">${t('upNote')}</span><input id="file" type="file" multiple accept=".png,.jpg,.jpeg,.svg,.webp,image/png,image/jpeg,image/svg+xml,image/webp" onChange=${e=>{const f=[...e.target.files];e.target.value='';addFiles(f,say)}}/></label></${Sec}>
+  <${Sec} title=${t('designs')}><div class="ds">${S.designs.map(x=>html`<div key=${x.id} class=${x.id===d.id?'on':''}><button class="pick" aria-pressed=${x.id===d.id} onClick=${()=>store.set({active:x.id})}><${Thumb} id=${x.id}/><span dir="auto">${x.name}</span></button><button class="ib" disabled=${S.designs.length<2} aria-label=${t('remove')+' '+x.name} onClick=${()=>store.set(s=>{const l=s.designs.filter(q=>q.id!==x.id);return{designs:l,active:s.active===x.id?l[l.length-1].id:s.active}})}><${I} n="x"/></button></div>`)}</div>${S.designs.some(x=>/^sample/.test(x.id))&&html`<p class="note">${t('sampleNote')}</p>`}</${Sec}>
+  <${Sec} title=${t('wrap')}><${Seg} label=${t('wrap')} v=${a.mode} on=${v=>A('mode',v)} opts=${['full','partial','tile'].map(k=>[k,t(k)])}/>
+   ${a.mode==='full'&&html`<${Seg} label=${t('fit')} v=${a.fit} on=${v=>A('fit',v)} opts=${['cover','contain'].map(k=>[k,t(k)])}/>`}
+   ${a.mode==='partial'&&html`<${Slider} id="cov" label=${t('coverage')} v=${a.cov} on=${v=>A('cov',v)} min=${5} max=${100} u="%"/>`}
+   ${a.mode==='tile'&&html`<${Slider} id="tile" label=${t('tileW')} v=${a.tile} on=${v=>A('tile',v)} min=${8} max=${Math.round(G.W)} u=${t('mm')}/>`}</${Sec}>
+  <${Sec} title=${t('place')} act=${html`<button onClick=${()=>setArt({scale:100,x:0,y:0,rot:0})}>${t('reset')}</button>`}>
+   <div class="al">${['al','ac','ar','at','am','ab'].map(k=>html`<button key=${k} class="ib" title=${t(k)} aria-label=${t(k)} onClick=${()=>al(k)}><${I} n=${k}/></button>`)}</div>
+   <${Slider} id="scale" label=${t('scale')} v=${a.scale} on=${v=>A('scale',v)} min=${10} max=${300} u="%"/>
+   <${Slider} id="px" label=${t('px')} v=${a.x} on=${v=>A('x',v)} min=${-lim} max=${lim} step=${.5} u=${t('mm')}/>
+   <${Slider} id="py" label=${t('py')} v=${a.y} on=${v=>A('y',v)} min=${-Math.round(G.H)} max=${Math.round(G.H)} step=${.5} u=${t('mm')}/>
+   <${Slider} id="rot" label=${t('rot')} v=${a.rot} on=${v=>A('rot',v)} min=${-180} max=${180} u="°"/>
+   ${z&&html`<p class="note">${t('printed')}: <b dir="ltr">${r1(z.w)} × ${r1(z.h)} ${t('mm')}</b>. ${t('proportion')}</p>`}</${Sec}>
+  <${Sec} title=${t('mapping')}><${Seg} label=${t('mapping')} v=${a.map} on=${v=>setArt({map:v,...(v==='fan'?{mode:'full',fit:'cover'}:{})})} opts=${['template','true','fan'].map(k=>[k,t('m'+k)])}/><p class="note">${t('m'+a.map+'N')}</p></${Sec}>`},
+look:({S})=>{const s=k=>v=>store.set({[k]:v},k);return html`<${Sec} title=${t('finish')}><${Seg} label=${t('finish')} v=${S.finish} on=${s('finish')} opts=${[['matte',t('matte')],['gloss',t('gloss')]]}/></${Sec}>
+  <${Sec} title=${t('lid')}><${Toggle} id="lid" label=${t('lid')} v=${S.lid} on=${s('lid')}/><${Color} id="c-lid" label=${t('lidc')} v=${S.lidc} on=${v=>store.set({lidc:v,lid:true},'lidc')} sw=${['#1b1917','#ffffff','#f3ead9','#b98d5f','#6b4a32','#7d2b22']}/></${Sec}>
+  <${Sec} title=${t('cup')}><${Color} id="c-in" label=${t('inner')} v=${S.inner} on=${s('inner')} sw=${NEU}/><${Color} id="c-base" label=${t('base')} v=${S.base} on=${s('base')} sw=${NEU}/><${Color} id="c-paper" label=${t('paper')} v=${S.paper} on=${s('paper')} sw=${NEU}/></${Sec}>`},
+scene:({S,eng})=>{const s=k=>v=>store.set({[k]:v},k),L={single:'M26 6h12l-2 28h-8z',pair:'M14 8h14l-2 26h-10zM36 8h14l-2 26H38z',stack:'M14 4h14l-.6 4H14.600zM14 9h14l-.6 4H14.600zM14 14h14l-2 20H16zM38 12h13l-2 22h-9z',float:'M26 2h12l-2 22h-8zM22 34h20',tilt:'M31 3 45 9 34 36 24 32z',top:'M32 34a14 14 0 1 0 0-28 14 14 0 0 0 0 28zM32 29a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',multi:'M8 12h12l-2 21h-8zM25 7h14l-2 27H27zM44 12h12l-2 21h-8z'};
+  const n=S.layout==='pair'?2:S.layout==='multi'?S.count:S.layout==='stack'?S.stackN+1:1;
+  return html`<${Sec} title=${t('layout')}><div class="cards">${Object.keys(L).map(k=>html`<button key=${k} class=${S.layout===k?'on':''} aria-pressed=${S.layout===k} onClick=${()=>store.set(q=>({layout:k,slots:{},...(q.layout==='top'&&k!=='top'?{az:16,el:12}:{})}))}><svg viewBox="0 0 64 40" aria-hidden="true"><path d=${L[k]}/></svg>${t('l_'+k)}</button>`)}</div>
+   ${S.layout==='multi'&&html`<${Slider} id="cnt" label=${t('count')} v=${S.count} on=${v=>s('count')(Math.round(v))} min=${2} max=${5}/>`}${S.layout==='stack'&&html`<${Slider} id="stn" label=${t('count')} v=${S.stackN} on=${v=>s('stackN')(Math.round(v))} min=${2} max=${9}/>`}
+   ${n>1&&html`<${Slider} id="gap" label=${t('gap')} v=${S.gap} on=${s('gap')} min=${95} max=${180} u="%"/>`}${S.layout==='tilt'&&html`<${Slider} id="tilt" label=${t('tilt')} v=${S.tilt} on=${s('tilt')} min=${-80} max=${90} u="°"/>`}${S.layout==='float'&&html`<${Slider} id="lift" label=${t('lift')} v=${S.lift} on=${s('lift')} min=${5} max=${90} u=${t('mm')}/>`}
+   ${n>1&&Array.from({length:n},(_,i)=>html`<label class="fld" key=${i} htmlFor=${'slot'+i}>${t('slot')} ${i+1}<select id=${'slot'+i} class="sel" value=${S.slots[i]||''} onChange=${e=>{const v=e.target.value;store.set(q=>({slots:{...q.slots,[i]:v}}))}}><option value="">${t('auto')}</option>${S.designs.map(d=>html`<option key=${d.id} value=${d.id}>${d.name}</option>`)}</select></label>`)}</${Sec}>
+  <${Sec} title=${t('bg')}><${Color} id="c-bg" label=${t('bg')} v=${S.bg} on=${s('bg')} sw=${['#f6f1e7','#ebe2d3','#d8c9b2','#c9b8a4','#ffffff','#b9beb1','#23201d']}/><${Toggle} id="fall" label=${t('falloff')} v=${S.falloff} on=${s('falloff')}/></${Sec}>
+  <${Sec} title=${t('lights')}><${Slider} id="light" label=${t('light')} v=${S.light} on=${s('light')} min=${20} max=${180} u="%"/><${Slider} id="shadow" label=${t('shadow')} v=${S.shadow} on=${s('shadow')} min=${0} max=${100} u="%"/><${Slider} id="ldir" label=${t('ldir')} v=${S.ldir} on=${s('ldir')} min=${-180} max=${180} u="°"/></${Sec}>
+  <${Sec} title=${t('camera')}><${Slider} id="az" label=${t('az')} v=${S.az} on=${v=>{store.set({az:v},'cam');eng()?.look(v,S.el,true)}} min=${-180} max=${180} u="°"/><${Slider} id="el" label=${t('el')} v=${S.el} on=${v=>{store.set({el:v},'cam');eng()?.look(S.az,v,true)}} min=${-89} max=${89} u="°"/><${Slider} id="fov" label=${t('fov')} v=${S.fov} on=${s('fov')} min=${10} max=${60} u="°"/><${Slider} id="spin" label=${t('spin')} v=${S.spin} on=${s('spin')} min=${-180} max=${180} u="°"/><${Toggle} id="auto" label=${t('arot')} v=${S.auto} on=${s('auto')}/><${Slider} id="speed" label=${t('speed')} v=${S.speed} on=${s('speed')} min=${5} max=${100} u="%"/></${Sec}>`},
+print:({S,chk,say})=>{const c=spec(S),G=geo(S),s=k=>v=>store.set({[k]:v},k),f=(n,min,max,v=c[n])=>html`<${Field} id=${'p-'+n} label=${t(n)} v=${v} min=${min} max=${max} on=${v=>setOver({[n]:v},n)}/>`,g=(n,max)=>html`<${Field} id=${'p-'+n} label=${t(n==='ov'?'overlap':n)} v=${S[n]} min=${0} max=${max} on=${s(n)}/>`,sh=k=>html`<${Toggle} id=${'sh-'+k} label=${t(k)} v=${S.show[k]} on=${v=>store.set({show:{...S.show,[k]:v}})}/>`,rf=useRef(),[,up]=useReducer(x=>x+1,0);
+  return html`<${Sec} title=${t('checks')}><ul class="wl" aria-live="polite">${chk.list.map((w,i)=>html`<li key=${i} class=${w.sev}><${I} n=${{w:'warn',k:'ok',n:'info'}[w.sev]}/><span>${t(w.k,w.v)}</span></li>`)}</ul><p class="note">${t('checkNote')}</p></${Sec}>
+  <${Sec} title=${t('area')} act=${S.over[key(S.size,S.type)]&&html`<button onClick=${()=>store.set(q=>{const o={...q.over},k=key(q.size,q.type),{top,bot,h}=spec(q);o[k]={top,bot,h};return{over:o}})}>${t('reset')}</button>`}><div class="two">${f('W',40,500)}${f('H',15,250)}${f('Wb',0,500,c.Wb||r1(G.W*G.ratio))}${f('pgap',0,60)}</div><button class="btn wide" onClick=${()=>store.set(q=>({size:8,type:'double',over:{...q.over,'8-double':{...(q.over['8-double']||{}),W:237,H:79,Wb:0}}}))}>${t('std')}</button></${Sec}>
+  <${Sec} title=${t('margins')}><div class="two">${g('bleed',15)}${g('safe',25)}${g('ov',25)}</div><div class="fld"><span>${t('oside')}</span><${Seg} label=${t('oside')} v=${S.oside} on=${s('oside')} opts=${[['left',t('left')],['right',t('right')]]}/></div><${Toggle} id="tb" label=${t('toBleed')} v=${S.toBleed} on=${s('toBleed')}/></${Sec}>
+  <${Sec} title=${t('show')}>${['cut','bleed','safe','seam','dims'].map(k=>html`<div key=${k}>${sh(k)}</div>`)}</${Sec}>
+  <${Sec} title=${t('tpl')} act=${TPL&&html`<button onClick=${()=>{TPL=null;up();store.set({},null)}}>${t('remove')}</button>`}><p class="note">${t('tplN')}</p><input ref=${rf} id="tplf" type="file" hidden accept="image/png,image/jpeg,image/svg+xml,.svg" onChange=${async e=>{const x=e.target.files[0];e.target.value='';if(!x)return;try{TPL=await readArt(x,x.name);up();store.set({},null)}catch{say(t('badFile',{n:x.name}))}}}/><button class="btn wide" onClick=${()=>rf.current.click()}>${t('tplAdd')}</button>${TPL&&html`<${Slider} id="tpla" label=${t('opac')} v=${S.tplA} on=${s('tplA')} min=${0} max=${100} u="%"/>`}</${Sec}>`},
+export:({S,run,eng})=>{const s=k=>v=>store.set({[k]:v},k),E=eng(),ok=!!E,sz=ok&&E.asp?E.frameSize(S,S.q):null,nm=`cup-by-sbm-${S.size}oz-${S.type}`;
+  return html`<${Sec} title=${OWNER?t('price'):html`<span class="lk"><${I} n="lock"/>${t('lockT')}</span>`}>${!OWNER&&html`<${Offers}/>`}<p class="note">${t(OWNER?'ownerN':'lockN')}</p></${Sec}><fieldset disabled=${!OWNER}><${Sec} title=${t('images')}><div class="fld"><span>${t('ratio')}</span><${Seg} label=${t('ratio')} v=${S.ratio} on=${s('ratio')} opts=${[['view',t('view')],['1:1','1:1'],['4:5','4:5'],['16:9','16:9'],['9:16','9:16']]}/></div><div class="fld"><span>${t('quality')}${sz?html` · <b dir="ltr">${sz[0]} × ${sz[1]} px</b>`:''}</span><${Seg} label=${t('quality')} v=${S.q} on=${s('q')} opts=${[[1920,'HD'],[2880,'3K'],[3840,'4K']]}/></div>
+   <button id="x-png" class="btn dark wide" disabled=${!ok} onClick=${()=>run(async()=>[nm+'.png',await E.still({})])}>${t('png')}</button><button id="x-jpg" class="btn wide" disabled=${!ok} onClick=${()=>run(async()=>[nm+'.jpg',await E.still({type:'image/jpeg'})])}>${t('jpg')}</button><button id="x-tpng" class="btn wide" disabled=${!ok} onClick=${()=>run(async()=>[nm+'-transparent.png',await E.still({transparent:true,keep:S.keepSh})])}>${t('tpng')}</button><${Toggle} id="ks" label=${t('keepSh')} v=${S.keepSh} on=${s('keepSh')}/></${Sec}>
+  <${Sec} title=${t('video')}><${Slider} id="secs" label=${t('secs')} v=${S.secs} on=${v=>s('secs')(Math.round(v))} min=${3} max=${20} u=${t('s')}/><button id="x-vid" class="btn wide" disabled=${!ok} onClick=${()=>run(async p=>{const r=await E.video(p);return r&&[nm+'-360.'+r.ext,r.blob]},'rendering')}>${t('rec')}</button></${Sec}>
+  <${Sec} title=${t('sheet')}><button id="x-proof" class="btn wide" onClick=${()=>run(async()=>[nm+'-proof.png',await sheetFile('proof')])}>${t('sheetPng')}</button><button id="x-art" class="btn wide" onClick=${()=>run(async()=>[nm+'-artwork-300dpi.png',await sheetFile('art')])}>${t('sheetArt')}</button><button id="x-svg" class="btn wide" onClick=${()=>run(async()=>[nm+'-dieline.svg',await sheetFile('svg')])}>${t('sheetSvg')}</button></${Sec}>
+  <${Sec} title=${t('model')}><button id="x-glb" class="btn wide" disabled=${!ok} onClick=${()=>run(async()=>{const b=await E.glb();return window.claude?.use?[nm+'-glb.zip',await zip(nm+'.glb',b)]:[nm+'.glb',b]})}>${t('glb')}</button>${window.claude?.use&&html`<p class="note">${t('glbN')}</p>`}</${Sec}></fieldset>`}
+};
+
+function Sheet({S,chk}){
+  const r=useRef(),st=useRef({});
+  useEffect(()=>{const c=r.current,p=c.parentElement;let id;const draw=()=>{cancelAnimationFrame(id);id=requestAnimationFrame(()=>{const w=p.clientWidth,h=p.clientHeight;if(!w)return;const dp=Math.min(2,devicePixelRatio||1);c.width=w*dp;c.height=h*dp;const S=store.s,G=geo(S),B=sheetBox(S,G,0),pad=w<500?30:62,k=Math.min((w-2*pad)/B.w,(h-2*pad)/B.h),g=c.getContext('2d');
+      const ox=w/2-(B.x+B.w/2)*k,oy=h/2-(B.y+B.h/2)*k;st.current={k,ox,oy,G};g.setTransform(dp*k,0,0,dp*k,ox*dp,oy*dp);
+      g.save();g.shadowColor='#5a452a40';g.shadowBlur=24*dp;g.shadowOffsetY=8*dp;const M=mapper(G,S.sheet==='fan'),[a,b]=xs(S,G);pathOn(g,outline(G,M,a-S.bleed,b+S.bleed,-S.bleed,G.H+S.bleed));g.fillStyle='#fff';g.fill();g.restore();
+      drawSheet(g,S,G,active(S),k*dp,1/k,{chk:S.show.safe?chk:null})})};draw();const ro=new ResizeObserver(draw);ro.observe(p);return()=>{ro.disconnect();cancelAnimationFrame(id)}},[S,chk,LANG]);
+  const inv=e=>{const q=r.current.getBoundingClientRect(),{k,ox,oy,G}=st.current,x=(e.clientX-q.left-ox)/k,y=(e.clientY-q.top-oy)/k;if(store.s.sheet!=='fan')return[x,y];const dy=G.R1-y;return[Math.atan2(x,dy)*G.R1,G.R1-Math.hypot(x,dy)]};
+  useEffect(()=>{const c=r.current,w=e=>{e.preventDefault();const a=active(store.s).art;setArt({scale:clamp(Math.round(a.scale*Math.exp(-e.deltaY*.0012)*10)/10,10,300)},'wheel')};c.addEventListener('wheel',w,{passive:false});return()=>c.removeEventListener('wheel',w)},[]);
+  return html`<canvas ref=${r} role="img" aria-label=${t('v2')} onPointerDown=${e=>{e.target.setPointerCapture(e.pointerId);const a=active(store.s).art;st.current.d={p:inv(e),x:a.x,y:a.y}}} onPointerMove=${e=>{const d=st.current.d;if(!d)return;const p=inv(e),G=st.current.G;setArt({x:r1(clamp(d.x+p[0]-d.p[0],-G.W/2,G.W/2)),y:r1(clamp(d.y+p[1]-d.p[1],-G.H,G.H))},'drag')}} onPointerUp=${()=>st.current.d=null} onPointerCancel=${()=>st.current.d=null}/>`;
+}
+
+let dlP=null;const getDl=()=>dlP||(dlP=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null));
+function App(){
+  const S=useStore(),[tab,setTab]=useState('cup'),[view,setView]=useState('3d'),[lang,sl]=useState(LANG),[msg,sm]=useState(''),[busy,sb]=useState(null),[over,so]=useState(false),[chk,sc]=useState({list:[],boxes:[]}),[gl,sg]=useState(true),cv=useRef(),en=useRef(),tm=useRef(),stop=useRef(false),stg=useRef(),[box,sbx]=useState([0,0]),[own,so2]=useState(false);OWNER=own;
+  const say=useCallback(m=>{sm(m);clearTimeout(tm.current);tm.current=setTimeout(()=>sm(''),4200)},[]);
+  LANG=lang;
+  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';persist()},[lang]);
+  useEffect(()=>{try{const e=en.current=new Engine(cv.current);e.onCam=(az,el)=>store.set({az,el},null);e.update(store.s);e.resize()}catch(x){console.error(x);sg(false);setView('2d')}getDl();window.claude?.use?.('user').then(u=>u?.isOwner()).then(v=>so2(v===true)).catch(()=>{});
+    const ro=new ResizeObserver(()=>sbx([stg.current.clientWidth,stg.current.clientHeight]));ro.observe(stg.current);
+    const k=e=>{if((e.ctrlKey||e.metaKey)&&!/^(text|number)$/.test(e.target.type||'')){const q=e.key.toLowerCase();if(q==='z'){e.preventDefault();e.shiftKey?store.redo():store.undo()}else if(q==='y'){e.preventDefault();store.redo()}}};
+    let n=0;const dg=e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();so(true);clearTimeout(n);n=setTimeout(()=>so(false),200)}},dp=e=>{if(e.dataTransfer?.files.length){e.preventDefault();so(false);addFiles([...e.dataTransfer.files],say)}};
+    addEventListener('keydown',k);addEventListener('dragover',dg);addEventListener('drop',dp);return()=>{removeEventListener('keydown',k);removeEventListener('dragover',dg);removeEventListener('drop',dp)}},[]);
+  useEffect(()=>{en.current?.update(S)},[S]);
+  useEffect(()=>{if(en.current){en.current.hidden=view!=='3d';en.current.dirty=true;if(view==='3d')en.current.resize()}},[view]);
+  const ck=JSON.stringify([S.size,S.type,S.over,active(S),S.bleed,S.safe,S.paper,S.toBleed,lang]);
+  useEffect(()=>{let live=true;const i=setTimeout(()=>check(store.s,active(store.s)).then(r=>live&&sc(r)).catch(console.error),260);return()=>{live=false;clearTimeout(i)}},[ck]);
+  const go=k=>{setTab(k);if(k==='print')setView('2d');else if(k!=='art'&&k!=='export'&&gl)setView('3d')};
+  const run=async(fn,label='working')=>{if(!OWNER)return;stop.current=false;sb({label,p:null});await new Promise(r=>setTimeout(r,60));
+    try{const r=await fn(p=>{sb({label,p});return stop.current?false:true});if(!r)return;const[filename,blob]=r;
+      if(window.claude?.use){const d=await getDl();if(!d)return say(t('noDl'));sb(null);await d.save({filename,data:blob});say(t('saved',{n:filename}))}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3e4);say(t('saved',{n:filename}))}
+    }catch(e){console.error(e);say(e?.code==='declined'?t('declined'):t('fail',{n:e?.message||e}))}finally{sb(null)}};
+  const vw=(az,el)=>{store.set({az,el,spin:0,auto:false},'view');const e=en.current;if(e){e.spin=0;e.look(az,el)}};
+  const P=Panels[tab],G=geo(S),VS=[['front',0,6],['back',180,6],['left',-90,6],['right',90,6],['vtop',0,89],['bottom',0,-89]];
+  let fr=null;if(tab==='export'&&view==='3d'&&S.ratio!=='view'&&box[0]){const[a,b]=S.ratio.split(':').map(Number),A=a/b,V=box[0]/box[1];fr=A<V?{height:box[1]-2,width:(box[1]-2)*A}:{width:box[0]-2,height:(box[0]-2)/A}}
+  const warn=chk.list.filter(x=>x.sev==='w').length;
+  return html`<div class="app">
+  <header><h1><bdi>Cup by SBM</bdi><span>${t('studio')}</span></h1><div class="grow"/>
+   <button class="ib" title=${t('undo')} aria-label=${t('undo')} disabled=${!store.past.length} onClick=${()=>store.undo()}><${I} n="undo"/></button><button class="ib" title=${t('redo')} aria-label=${t('redo')} disabled=${!store.fut.length} onClick=${()=>store.redo()}><${I} n="redo"/></button>
+   <button id="lang" class="ib" style=${{padding:'0 10px',fontWeight:500}} lang=${lang==='ar'?'en':'ar'} onClick=${()=>sl(lang==='ar'?'en':'ar')}>${t('lang')}</button>
+   <button class="btn dark" onClick=${()=>go('export')}>${t('export')}</button></header>
+  <nav aria-label=${t('studio')}>${['cup','art','look','scene','print','export'].map(k=>html`<button key=${k} id=${'tab-'+k} class=${tab===k?'on':''} aria-pressed=${tab===k} onClick=${()=>go(k)}><${I} n=${k}/>${t(k)}</button>`)}</nav>
+  <aside key=${tab}><${P} S=${S} say=${say} eng=${()=>en.current} chk=${chk} run=${run}/></aside>
+  <main><div class="view" ref=${stg} onContextMenu=${e=>{if(!own)e.preventDefault()}}>
+    <div class="view v3" hidden=${view!=='3d'} style=${{position:'absolute',inset:0}}><canvas ref=${cv} role="img" aria-label=${t('v3')}/>${fr&&html`<div class="frame" style=${fr}/>`}</div>
+    ${view==='2d'&&html`<div class="view v2" style=${{position:'absolute',inset:0}}><${Sheet} S=${S} chk=${chk}/></div>`}
+    ${!own&&html`<div class="wm" aria-hidden="true"/>`}
+    <div class="tag">${view==='3d'?html`<b dir="auto">${S.size} ${t('oz')}</b> ${t(S.type)} · <span dir="ltr">${r1(G.W)} × ${r1(G.H)} ${t('mm')}</span> · <b dir="auto">${money(PRICE.cup)}</b> ${t('perCup')}`:gl?t('drag'):t('nogl')}</div>
+    ${busy&&html`<div class="busy" role="status"><b>${t(busy.label)}${busy.p!==null?' '+Math.round(busy.p*100)+'%':''}</b><progress ...${busy.p!==null?{value:busy.p}:{}}/>${busy.p!==null&&html`<button class="btn" onClick=${()=>stop.current=true}>${t('cancel')}</button>`}</div>`}
+   </div>
+   <div class="bar"><div class="g"><button class=${view==='3d'?'on':''} aria-pressed=${view==='3d'} disabled=${!gl} onClick=${()=>setView('3d')}>${t('v3')}</button><button id="v2d" class=${view==='2d'?'on':''} aria-pressed=${view==='2d'} onClick=${()=>setView('2d')}>${t('v2')}${warn?html` <span style=${{color:'var(--warn)'}}>(${warn})</span>`:''}</button></div>
+   ${view==='3d'?html`<div class="g">${VS.map(([k,a,e])=>html`<button key=${k} id=${'v-'+k} onClick=${()=>vw(a,e)}>${t(k)}</button>`)}</div><div class="g"><button class=${'ib'+(S.auto?' on':'')} title=${t('arot')} aria-label=${t('arot')} aria-pressed=${S.auto} onClick=${()=>store.set({auto:!S.auto})}><${I} n="rot"/></button><button class="ib" title=${t('zout')} aria-label=${t('zout')} onClick=${()=>en.current.zoom(1.18)}><${I} n="minus"/></button><button class="ib" title=${t('zin')} aria-label=${t('zin')} onClick=${()=>en.current.zoom(.85)}><${I} n="plus"/></button><button class="ib" title=${t('fit')} aria-label=${t('fit')} onClick=${()=>en.current.fit()}><${I} n="fit"/></button></div>`
+   :html`<div class="g"><button class=${S.sheet==='fan'?'on':''} aria-pressed=${S.sheet==='fan'} onClick=${()=>store.set({sheet:'fan'})}>${t('fan')}</button><button id="flat" class=${S.sheet==='flat'?'on':''} aria-pressed=${S.sheet==='flat'} onClick=${()=>store.set({sheet:'flat'})}>${t('flat')}</button></div><div class="key">${[['cut','cut'],['bleed','bleed'],['safe','safe']].map(([k,c])=>html`<span key=${k}><i style=${{color:CLR[c],borderTopStyle:c==='cut'?'solid':'dashed'}}/>${t(k)}</span>`)}</div>`}</div>
+   ${msg&&html`<div class="toast" role="status">${msg}</div>`}</main>
+  ${over&&html`<div class="dropping">${t('dropHere')}</div>`}</div>`;
+}
+
+/* ───────────── Start ───────────── */
+await Promise.race([Promise.all(['700 40px','500 40px'].map(f=>document.fonts.load(f+" 'Instrument Sans'"))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+[0,1,2].forEach(i=>SRC.set('sample'+i,drawSample(i)));
+await idb;
+const old=DB&&await kvGet('state');
+if(old?.designs?.length){
+  const keep=[];for(const d of old.designs){if(SRC.has(d.id)){keep.push(d);continue}const b=await kvGet('src:'+d.id);if(b)try{SRC.set(d.id,await readArt(b,d.name));keep.push(d)}catch{}}
+  LANG=old.LANG==='ar'?'ar':'en';const{LANG:_,...o}=old;if(keep.length)store.s={...INIT,...o,designs:keep.map(d=>({...d,art:{...ART,...d.art}})),active:keep.some(d=>d.id===o.active)?o.active:keep[0].id};
+}
+if(!store.s.designs.length)store.s={...INIT,designs:['Sample – Mosaic','Sample – Ripples','Sample – Orchard'].map((name,i)=>({id:'sample'+i,name,art:{...ART}})),active:'sample0'};
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+
+</script>
+</body>
+</html>
