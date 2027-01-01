@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cup by SBM – Design Studio</title>
-<meta name="claude:search" content="Interactive 3D paper cup mockup studio. Pick a cup size from 2.5 to 22 oz and a single, double or ripple wall, upload artwork, place it on the tapered cup, stage product photos, check a print dieline and export images, video and a 3D model. Ivory and beige editor with a large 3D preview, in English and Arabic. Also known as a coffee cup mockup generator or packaging configurator.">
+<meta name="claude:search" content="Interactive 3D paper cup mockup studio. Pick a cup size from 2.5 to 22 oz and a single, double or ripple wall, upload artwork, place it on the tapered cup, stage product photos, check a print dieline, save designs in the browser and see a price page per cup or month. Downloads are locked for visitors until payment opens; the owner can export images, video and a 3D model. Ivory and beige editor with a large 3D preview, in English and Arabic. Also known as a coffee cup mockup generator or packaging configurator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
@@ -46,7 +46,21 @@ h2{font-size:15px;font-weight:600;margin:0;display:flex;justify-content:space-be
 h2 button{font-weight:500;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 p{margin:0}.note{font-size:13px;color:var(--mute)}
 .sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sizes button{height:92px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:8px;font-weight:500}
+.wm{position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27130%27%3E%3Ctext%20x%3D%27110%27%20y%3D%2770%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-24%20110%2065%29%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27600%27%20font-size%3D%2718%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.42%27%20stroke%3D%27%2315120f%27%20stroke-opacity%3D%27.3%27%20stroke-width%3D%27.7%27%3ECup%20by%20SBM%3C/text%3E%3C/svg%3E")}
+.hl{min-height:36px;padding:0 9px;border-radius:8px;font-weight:500;white-space:nowrap}.hl:hover,.hl.on{background:var(--sand)}
+.app{position:relative}.pg{position:absolute;inset:56px 0 0;z-index:12;background:var(--bg);overflow-y:auto}.wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64px) 16px 48px}
+.big{display:block;font-size:clamp(30px,4.6vw,46px);line-height:1.15;letter-spacing:-.02em}.lead{font-size:16px;color:var(--mute);margin-block:10px 28px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}.plan{padding:28px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 .5px var(--line);font-size:16px}.plan h3{margin:0;font-size:20px;font-weight:600}.amt b{font-size:46px;line-height:1;font-weight:600;letter-spacing:-.03em}.tip{min-height:24px;font-weight:600}.plan ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:9px;align-content:start;flex:1}.plan li{display:grid;grid-template-columns:20px 1fr;gap:8px}.plan .btn{min-height:46px;font-size:15px}
+.plan.sub{background:var(--ink);color:#fbf8f1}.plan.sub .tip{color:#e0bd8f}.plan.sub .btn{background:#fbf8f1;color:var(--ink)}@media(max-width:860px){.tip:empty{display:none}}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}.lib article{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.lib .pic{display:block;width:100%;aspect-ratio:4/3;background:var(--sand)}.lib img{width:100%;height:100%;object-fit:cover;display:block}.lib h3{margin:12px 14px 0;font-size:16px;font-weight:600;overflow-wrap:anywhere}.lib p{display:flex;gap:16px;align-items:center;padding:4px 14px 10px}.lib p button{min-height:40px;text-decoration:underline;text-underline-offset:4px;font-weight:500}.lib .w{color:var(--warn)}.lib .note{margin-inline-start:auto}
+.dlg{position:fixed;inset:0;z-index:30;background:#15120f66;display:grid;place-items:center;padding:16px}.dlg form{background:var(--panel);border-radius:16px;padding:22px;width:min(100%,380px);display:grid;gap:16px}
+@media(max-width:1000px){h1 span{display:none}}@media(max-width:760px){.pg{inset-block-start:52px}.hx{display:none}header h1{display:none}header .ib{min-width:30px}.hl{padding:0 6px}#lang{padding:0 5px!important}#back{font-size:13px;padding:6px 8px}}
+fieldset{border:0;margin:0;padding:0}fieldset:disabled{opacity:.5}fieldset:disabled *{cursor:not-allowed}
+.of{display:grid;gap:8px;margin:0;padding:0;list-style:none}.of li{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.of li>span:last-child{flex:none}.of .note{display:block}
+.lk{display:inline-flex;gap:8px;align-items:center}
+.fld .sel{border:1px solid var(--line);background:#fff}
+.tot{font-size:20px;font-weight:600;color:var(--ink);line-height:40px;font-variant-numeric:tabular-nums}
+.sizes button{height:112px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding-bottom:8px;font-weight:500}
 .sizes button svg path{fill:var(--sand);stroke:var(--mute)}
 .sizes button:hover{border-color:var(--mute)}
 .sizes .on,.cards .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -114,7 +128,7 @@ main{grid-area:stage;position:relative;display:grid;grid-template-rows:minmax(0,
 .bar .g button.on:not(.ib){color:var(--ink);background:var(--sand)}
 .tag{position:absolute;inset-block-start:14px;inset-inline-start:16px;font-size:13px;pointer-events:none;color:#15120f;background:#fbf8f1cc;border-radius:8px;padding:6px 10px}
 .tag b{font-weight:600}
-.toast{position:absolute;inset-block-end:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fbf8f1;border-radius:10px;padding:10px 16px;max-width:min(90%,460px);z-index:9;width:max-content}
+.toast{position:fixed;inset-block-end:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fbf8f1;border-radius:10px;padding:10px 16px;max-width:min(90%,460px);z-index:40;width:max-content}
 .busy{position:absolute;inset:0;background:#f4eee2dd;display:grid;place-content:center;gap:14px;text-align:center;z-index:8;width:auto}
 .busy progress{width:240px;height:4px;accent-color:var(--ink)}
 .dropping{position:fixed;inset:10px;border:2px dashed var(--ink);border-radius:16px;background:#f4eee2ee;z-index:20;display:grid;place-content:center;font-size:24px;font-weight:600;pointer-events:none}
@@ -150,6 +164,13 @@ import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 /* ───────────── Language ───────────── */
 const TXT={
 studio:['Design Studio','استوديو التصميم'],
+pT:['Design free. Pay when you need the files.','صمّم مجانًا، وادفع عند حاجتك للملفات'],pN:['Prices are in UAE dirhams.','الأسعار بالدرهم الإماراتي.'],free:['Free','مجاني'],
+f1:['All sizes and cup types','كل الأحجام وأنواع الأكواب'],f2:['Upload artwork and see it in 3D','رفع التصميم ومعاينته ثلاثي الأبعاد'],f3:['Save your designs','حفظ التصاميم'],f4:['Watermark on the preview','علامة مائية على المعاينة'],o2:['Photos, 360° video, print files and 3D model','الصور وفيديو 360° وملفات الطباعة والنموذج ثلاثي الأبعاد'],o3:['No watermark','بدون علامة مائية'],
+best:['Better value above 3 cups a month','أوفر لأكثر من 3 أكواب في الشهر'],soon:['Payment opening soon','الدفع سيفتح قريبًا'],start:['Start designing','ابدأ التصميم'],back2:['Back to the studio','العودة للاستوديو'],
+mine:['My designs','تصاميمي'],mineN:['Saved in this browser on this device only.','محفوظة في هذا المتصفح على هذا الجهاز فقط.'],none:['No saved designs yet. Design a cup, then choose Save.','لا توجد تصاميم محفوظة بعد. صمّم كوبًا ثم اضغط حفظ.'],open:['Open','فتح'],sure:['Delete for good?','حذف نهائي؟'],newD:['Save as new','حفظ كنسخة جديدة'],upd:['Update','تحديث'],dname:['Design name','اسم التصميم'],saveAs:['Save to My designs','حفظ في تصاميمي'],savedD:['Saved to My designs.','تم الحفظ في تصاميمي.'],noSave:['This browser does not allow saving here.','هذا المتصفح لا يسمح بالحفظ هنا.'],opened:['Design opened.','تم فتح التصميم.'],noOpen:['That design could not be opened.','تعذّر فتح هذا التصميم.'],
+asV:['View as a visitor','معاينة كزائر'],asO:['Back to owner view','العودة لعرض المالك'],
+price:['Prices','الأسعار'],perCup:['per cup','للكوب'],once:['One cup','كوب واحد'],onceN:['Pay once and it stays yours.','تدفع مرة واحدة ويبقى لك.'],sub:['Monthly subscription','اشتراك شهري'],subN:['Every cup while you are subscribed.','كل الأكواب طوال مدة الاشتراك.'],month:['a month','شهريًا'],
+lockT:['Downloads open after payment','التنزيل يفتح بعد الدفع'],lockN:['Design and preview for free. Payment is not open yet, so downloads are locked for now.','صمّم وعاين مجانًا. الدفع غير متاح بعد، لذلك التنزيل مقفل حاليًا.'],ownerN:['You own this page, so downloads are open for you. Visitors see them locked.','أنت مالك الصفحة، لذلك التنزيل مفتوح لك. الزوار يرونه مقفلًا.'],
 cup:['Cup','الكوب'],art:['Artwork','التصميم'],look:['Finish','اللمسات'],scene:['Scene','المشهد'],print:['Print','الطباعة'],export:['Export','تصدير'],
 undo:['Undo','تراجع'],redo:['Redo','إعادة'],reset:['Reset','إعادة ضبط'],
 size:['Cup size','حجم الكوب'],oz:['oz','أونصة'],type:['Cup type','نوع الكوب'],single:['Single wall','جدار واحد'],double:['Double wall','جدار مزدوج'],ripple:['Ripple wall','جدار مموّج'],
@@ -202,8 +223,14 @@ saved:['File handed to your browser: {n}','تم تسليم الملف للمتص
 badFile:['{n} is not a PNG, JPG, SVG or WebP image.','{n} ليس صورة PNG أو JPG أو SVG أو WebP.'],added:['Design added and wrapped around the cup.','تمت إضافة التصميم ولفّه حول الكوب.'],dropHere:['Drop your artwork','أسقط تصميمك هنا'],
 drag:['Drag to move the artwork, scroll to resize it.','اسحب لتحريك التصميم، ومرّر لتغيير حجمه.'],nogl:['This browser cannot start WebGL, so the 3D cup is unavailable. The print sheet still works.','لا يستطيع هذا المتصفح تشغيل WebGL، لذا الكوب ثلاثي الأبعاد غير متاح. ورقة الطباعة تعمل.'],lang:['العربية','English'],sheetSeam:['seam','لحام'],sheetOv:['overlap','تداخل']
 };
-let LANG='en';
+let LANG=/^ar/i.test(navigator.language||'')?'ar':'en';
 const t=(k,v)=>{let s=(TXT[k]||[k,k])[LANG==='ar'?1:0];if(v)for(const a in v)s=s.replace(`{${a}}`,v[a]);return s};
+
+/* ───────────── Price ───────────── */
+const PRICE={cup:10,month:30};
+const money=n=>`${n} ${LANG==='ar'?'درهم':'AED'}`;
+/* Only the page owner can download until real payments exist. Locked unless the platform says otherwise. */
+let OWNER=false;
 
 /* ───────────── Cup data (typical sizes, mm; all editable) ───────────── */
 const SIZES={2.5:[52,37,54],4:[62,46,62],6:[72,52,78],8:[80,56,92],10:[90,61,95],12:[90,60,110],16:[90,59,136],20:[90,61,158],22:[90,60,170]};
@@ -255,6 +282,15 @@ const active=S=>S.designs.find(d=>d.id===S.active)||S.designs[0];
 let DB=null;const idb=new Promise(r=>{try{const q=indexedDB.open('cup-by-sbm',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(DB=q.result);q.onerror=()=>r(null)}catch{r(null)}setTimeout(()=>r(null),1500)});
 const kvPut=(k,v)=>{try{DB?.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch{}};
 const kvGet=k=>new Promise(r=>{try{const q=DB.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch{r()}});
+/* My designs: a small library in the same browser storage */
+const putSafe=(k,v)=>new Promise((ok,no)=>{if(!DB)return no(new Error('nodb'));try{const x=DB.transaction('kv','readwrite');x.objectStore('kv').put(v,k);x.oncomplete=()=>ok();x.onerror=x.onabort=()=>no(x.error)}catch(e){no(e)}});
+const library=async()=>DB?(await kvGet('library'))||[]:[];
+let CUR=null;
+async function saveDesign(name,id,thumb){const l=await library(),e={id:id||'s'+Date.now().toString(36),name,thumb,updated:Date.now(),state:store.s};await putSafe('library',[e,...l.filter(x=>x.id!==e.id)]);CUR={id:e.id,name}}
+async function openDesign(e){
+  const ds=[];for(const d of e.state.designs){if(!SRC.has(d.id)){const b=await kvGet('src:'+d.id);if(b)try{SRC.set(d.id,await readArt(b,d.name))}catch{}}if(SRC.has(d.id))ds.push({...d,art:{...ART,...d.art}})}
+  if(!ds.length)throw new Error('empty');store.set({...INIT,...e.state,designs:ds,active:ds.some(d=>d.id===e.state.active)?e.state.active:ds[0].id});CUR={id:e.id,name:e.name};
+}
 let pt;const persist=()=>{clearTimeout(pt);pt=setTimeout(()=>kvPut('state',{...store.s,LANG}),400)};
 
 /* ───────────── Artwork sources ───────────── */
@@ -685,11 +721,13 @@ async function sheetFile(kind){
 /* ───────────── Interface ───────────── */
 const {useState,useEffect,useRef,useReducer,useCallback}=React,html=htm.bind(React.createElement);
 const IC={cup:'M5 4h14M6 4l1.6 16h8.8L18 4M6.6 9.5h10.8',art:'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01',look:'M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11zM9 14a3 3 0 0 0 3 3',scene:'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',print:'M3 9.500C8.500 6 15.500 6 21 9.500L18.500 18c-4-2-9-2-13 0zM12 3v1.500M4.500 4.500l.8 1.300M19.500 4.500l-.8 1.300',export:'M12 15V4M8 8l4-4 4 4M4 14v6h16v-6',
-undo:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',redo:'m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3',plus:'M12 5v14M5 12h14',minus:'M5 12h14',fit:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',rot:'M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500',up:'M12 16V5M7.500 9.500 12 5l4.500 4.500M5 19h14',x:'M6 6l12 12M18 6 6 18',warn:'M12 4 2.500 20h19zM12 10v4.500M12 17.200v.1',ok:'m5 12.500 4.500 4.500L19 7.500',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.1',
+undo:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',redo:'m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3',plus:'M12 5v14M5 12h14',minus:'M5 12h14',fit:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',rot:'M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500',up:'M12 16V5M7.500 9.500 12 5l4.500 4.500M5 19h14',x:'M6 6l12 12M18 6 6 18',warn:'M12 4 2.500 20h19zM12 10v4.500M12 17.200v.1',ok:'m5 12.500 4.500 4.500L19 7.500',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.1',
 al:'M4 4v16M8 8h11M8 15h7',ac:'M12 4v16M6 8h12M8.500 15h7',ar:'M20 4v16M5 8h11M9 15h7',at:'M4 4h16M8 8v11M15 8v7',am:'M4 12h16M8 6v12M15 8.500v7',ab:'M4 20h16M8 5v11M15 9v7'};
 const I=({n})=>html`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d=${IC[n]}/></svg>`;
-const Num=({v,on,min=-1e4,max=1e4,label,id})=>{const[d,sd]=useState(null);const put=x=>{const n=parseFloat(String(x).replace(',','.'));if(isFinite(n))on(clamp(n,min,max))};
-  return html`<input id=${id} type="text" inputMode="decimal" dir="ltr" aria-label=${label} value=${d??v} onFocus=${e=>e.target.select()} onChange=${e=>{sd(e.target.value);const n=parseFloat(e.target.value);if(n>=min&&n<=max)on(n)}} onBlur=${()=>{if(d!==null)put(d);sd(null)}} onKeyDown=${e=>{if(e.key==='Enter')e.target.blur()}}/>`};
+/* accept Arabic digits as typed */
+const num=x=>parseFloat(String(x).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.'));
+const Num=({v,on,min=-1e4,max=1e4,label,id})=>{const[d,sd]=useState(null);const put=x=>{const n=num(x);if(isFinite(n))on(clamp(n,min,max))};
+  return html`<input id=${id} type="text" inputMode="decimal" dir="ltr" aria-label=${label} value=${d??v} onFocus=${e=>e.target.select()} onChange=${e=>{sd(e.target.value);const n=num(e.target.value);if(n>=min&&n<=max)on(n)}} onBlur=${()=>{if(d!==null)put(d);sd(null)}} onKeyDown=${e=>{if(e.key==='Enter')e.target.blur()}}/>`};
 const Slider=({id,label,v,on,min,max,step=1,u=''})=>html`<div class="sl"><label htmlFor=${id}>${label}</label><span class="num"><${Num} v=${v} on=${on} min=${min} max=${max} label=${label}/>${u}</span><input id=${id} type="range" min=${min} max=${max} step=${step} value=${v} style=${{'--p':(v-min)/(max-min)*100+'%'}} onChange=${e=>on(+e.target.value)}/></div>`;
 const Field=({id,label,v,on,min,max,u})=>html`<label class="fld" htmlFor=${id}>${label}<span class="box"><${Num} id=${id} v=${v} on=${on} min=${min} max=${max}/>${u??t('mm')}</span></label>`;
 const Seg=({opts,v,on,label})=>html`<div class="seg" role="group" aria-label=${label}>${opts.map(([k,n])=>html`<button key=${k} class=${v===k?'on':''} aria-pressed=${v===k} onClick=${()=>on(k)}>${n}</button>`)}</div>`;
@@ -702,10 +740,13 @@ const useStore=()=>{const[,f]=useReducer(x=>x+1,0);useEffect(()=>{store.subs.add
 const setOver=(p,k)=>store.set(S=>({over:{...S.over,[key(S.size,S.type)]:{...(S.over[key(S.size,S.type)]||{}),...p}}}),k);
 const setArt=(p,k)=>store.set(S=>{const id=active(S).id;return{designs:S.designs.map(d=>d.id===id?{...d,art:{...d.art,...p}}:d)}},k);
 
+const Offers=()=>html`<ul class="of">${[['once','onceN',PRICE.cup,''],['sub','subN',PRICE.month,t('month')]].map(([a,b,n,u])=>html`<li key=${a}><span><b>${t(a)}</b><span class="note">${t(b)}</span></span><span><b class="tot" dir="auto">${money(n)}</b> ${u}</span></li>`)}</ul>`;
+
 const Panels={
 cup:({S})=>{const c=spec(S),st=(n,min,max)=>html`<${Field} id=${'f-'+n} label=${t(n)} v=${c[n]} min=${min} max=${max} on=${v=>setOver({[n]:v},n)}/>`,[nm,sn]=useState('');
-  return html`<${Sec} title=${t('size')}><div class="sizes">${OZ.map(o=>{const[a,b,h]=SIZES[o],k=.29,H=h*k,A=a*k/2,B=b*k/2;return html`<button key=${o} class=${S.size===o?'on':''} aria-pressed=${S.size===o} onClick=${()=>store.set({size:o})}><svg width="34" height="52" viewBox="-17 -51 34 52" aria-hidden="true"><path d=${`M${-A} ${-H}H${A}L${B} 0H${-B}Z`}/></svg><span dir="auto">${o} ${t('oz')}</span></button>`})}</div></${Sec}>
+  return html`<${Sec} title=${t('size')}><div class="sizes">${OZ.map(o=>{const[a,b,h]=SIZES[o],k=.29,H=h*k,A=a*k/2,B=b*k/2;return html`<button key=${o} class=${S.size===o?'on':''} aria-pressed=${S.size===o} onClick=${()=>store.set({size:o})}><svg width="34" height="52" viewBox="-17 -51 34 52" aria-hidden="true"><path d=${`M${-A} ${-H}H${A}L${B} 0H${-B}Z`}/></svg><span dir="auto">${o} ${t('oz')}</span><span class="note" dir="auto">${money(PRICE.cup)}</span></button>`})}</div></${Sec}>
   <${Sec} title=${t('type')}><${Seg} label=${t('type')} v=${S.type} on=${v=>store.set({type:v})} opts=${['single','double','ripple'].map(k=>[k,t(k)])}/></${Sec}>
+  <${Sec} title=${t('price')}><${Offers}/></${Sec}>
   <${Sec} title=${t('supplier')} act=${S.over[key(S.size,S.type)]&&html`<button onClick=${()=>store.set(s=>{const o={...s.over};delete o[key(s.size,s.type)];return{over:o}})}>${t('reset')}</button>`}><p class="note">${t('supNote')}</p><div class="two">${st('top',30,140)}${st('bot',20,Math.max(21,c.top-6))}${st('h',30,260)}</div></${Sec}>
   <${Sec} title=${t('profiles')}><p class="note">${t('profNote')}</p>${S.profiles.map((p,i)=>html`<div class="row" key=${i}><button class="btn" onClick=${()=>store.set(s=>({size:p.size,type:p.type,over:{...s.over,[key(p.size,p.type)]:p.over},bleed:p.bleed,safe:p.safe,ov:p.ov,oside:p.oside}))}>${p.name}</button><button class="ib" style=${{flex:'none'}} aria-label=${t('remove')+' '+p.name} onClick=${()=>store.set(s=>({profiles:s.profiles.filter((_,j)=>j!==i)}))}><${I} n="x"/></button></div>`)}
    <form class="row" onSubmit=${e=>{e.preventDefault();if(!nm.trim())return;store.set(s=>({profiles:[...s.profiles,{name:nm.trim(),size:s.size,type:s.type,over:spec(s),bleed:s.bleed,safe:s.safe,ov:s.ov,oside:s.oside}]}));sn('')}}><input id="prof" class="sel" placeholder=${t('profName')} aria-label=${t('profName')} value=${nm} onChange=${e=>sn(e.target.value)}/><button class="btn" style=${{flex:'none'}} disabled=${!nm.trim()}>${t('save')}</button></form></${Sec}>`},
@@ -743,13 +784,23 @@ print:({S,chk,say})=>{const c=spec(S),G=geo(S),s=k=>v=>store.set({[k]:v},k),f=(n
   <${Sec} title=${t('margins')}><div class="two">${g('bleed',15)}${g('safe',25)}${g('ov',25)}</div><div class="fld"><span>${t('oside')}</span><${Seg} label=${t('oside')} v=${S.oside} on=${s('oside')} opts=${[['left',t('left')],['right',t('right')]]}/></div><${Toggle} id="tb" label=${t('toBleed')} v=${S.toBleed} on=${s('toBleed')}/></${Sec}>
   <${Sec} title=${t('show')}>${['cut','bleed','safe','seam','dims'].map(k=>html`<div key=${k}>${sh(k)}</div>`)}</${Sec}>
   <${Sec} title=${t('tpl')} act=${TPL&&html`<button onClick=${()=>{TPL=null;up();store.set({},null)}}>${t('remove')}</button>`}><p class="note">${t('tplN')}</p><input ref=${rf} id="tplf" type="file" hidden accept="image/png,image/jpeg,image/svg+xml,.svg" onChange=${async e=>{const x=e.target.files[0];e.target.value='';if(!x)return;try{TPL=await readArt(x,x.name);up();store.set({},null)}catch{say(t('badFile',{n:x.name}))}}}/><button class="btn wide" onClick=${()=>rf.current.click()}>${t('tplAdd')}</button>${TPL&&html`<${Slider} id="tpla" label=${t('opac')} v=${S.tplA} on=${s('tplA')} min=${0} max=${100} u="%"/>`}</${Sec}>`},
-export:({S,run,eng})=>{const s=k=>v=>store.set({[k]:v},k),E=eng(),ok=!!E,sz=ok&&E.asp?E.frameSize(S,S.q):null,nm=`cup-by-sbm-${S.size}oz-${S.type}`;
-  return html`<${Sec} title=${t('images')}><div class="fld"><span>${t('ratio')}</span><${Seg} label=${t('ratio')} v=${S.ratio} on=${s('ratio')} opts=${[['view',t('view')],['1:1','1:1'],['4:5','4:5'],['16:9','16:9'],['9:16','9:16']]}/></div><div class="fld"><span>${t('quality')}${sz?html` · <b dir="ltr">${sz[0]} × ${sz[1]} px</b>`:''}</span><${Seg} label=${t('quality')} v=${S.q} on=${s('q')} opts=${[[1920,'HD'],[2880,'3K'],[3840,'4K']]}/></div>
+export:({S,run,eng,isO,flip})=>{const s=k=>v=>store.set({[k]:v},k),E=eng(),ok=!!E,sz=ok&&E.asp?E.frameSize(S,S.q):null,nm=`cup-by-sbm-${S.size}oz-${S.type}`;
+  return html`<${Sec} title=${OWNER?t('price'):html`<span class="lk"><${I} n="lock"/>${t('lockT')}</span>`}>${!OWNER&&html`<${Offers}/>`}<p class="note">${t(OWNER?'ownerN':'lockN')}</p>${isO&&html`<button class="btn wide" onClick=${flip}>${t(OWNER?'asV':'asO')}</button>`}</${Sec}><fieldset disabled=${!OWNER}><${Sec} title=${t('images')}><div class="fld"><span>${t('ratio')}</span><${Seg} label=${t('ratio')} v=${S.ratio} on=${s('ratio')} opts=${[['view',t('view')],['1:1','1:1'],['4:5','4:5'],['16:9','16:9'],['9:16','9:16']]}/></div><div class="fld"><span>${t('quality')}${sz?html` · <b dir="ltr">${sz[0]} × ${sz[1]} px</b>`:''}</span><${Seg} label=${t('quality')} v=${S.q} on=${s('q')} opts=${[[1920,'HD'],[2880,'3K'],[3840,'4K']]}/></div>
    <button id="x-png" class="btn dark wide" disabled=${!ok} onClick=${()=>run(async()=>[nm+'.png',await E.still({})])}>${t('png')}</button><button id="x-jpg" class="btn wide" disabled=${!ok} onClick=${()=>run(async()=>[nm+'.jpg',await E.still({type:'image/jpeg'})])}>${t('jpg')}</button><button id="x-tpng" class="btn wide" disabled=${!ok} onClick=${()=>run(async()=>[nm+'-transparent.png',await E.still({transparent:true,keep:S.keepSh})])}>${t('tpng')}</button><${Toggle} id="ks" label=${t('keepSh')} v=${S.keepSh} on=${s('keepSh')}/></${Sec}>
   <${Sec} title=${t('video')}><${Slider} id="secs" label=${t('secs')} v=${S.secs} on=${v=>s('secs')(Math.round(v))} min=${3} max=${20} u=${t('s')}/><button id="x-vid" class="btn wide" disabled=${!ok} onClick=${()=>run(async p=>{const r=await E.video(p);return r&&[nm+'-360.'+r.ext,r.blob]},'rendering')}>${t('rec')}</button></${Sec}>
   <${Sec} title=${t('sheet')}><button id="x-proof" class="btn wide" onClick=${()=>run(async()=>[nm+'-proof.png',await sheetFile('proof')])}>${t('sheetPng')}</button><button id="x-art" class="btn wide" onClick=${()=>run(async()=>[nm+'-artwork-300dpi.png',await sheetFile('art')])}>${t('sheetArt')}</button><button id="x-svg" class="btn wide" onClick=${()=>run(async()=>[nm+'-dieline.svg',await sheetFile('svg')])}>${t('sheetSvg')}</button></${Sec}>
-  <${Sec} title=${t('model')}><button id="x-glb" class="btn wide" disabled=${!ok} onClick=${()=>run(async()=>{const b=await E.glb();return window.claude?.use?[nm+'-glb.zip',await zip(nm+'.glb',b)]:[nm+'.glb',b]})}>${t('glb')}</button>${window.claude?.use&&html`<p class="note">${t('glbN')}</p>`}</${Sec}>`}
+  <${Sec} title=${t('model')}><button id="x-glb" class="btn wide" disabled=${!ok} onClick=${()=>run(async()=>{const b=await E.glb();return window.claude?.use?[nm+'-glb.zip',await zip(nm+'.glb',b)]:[nm+'.glb',b]})}>${t('glb')}</button>${window.claude?.use&&html`<p class="note">${t('glbN')}</p>`}</${Sec}></fieldset>`}
 };
+
+/* ── full pages over the studio ── */
+const Pricing=({go})=>html`<div class="wrap"><h2 class="big">${t('pT')}</h2><p class="lead">${t('pN')}</p><div class="plans">
+ ${[['free',0,'',['f1','f2','f3','f4']],['once',PRICE.cup,'',['onceN','o2','o3']],['sub',PRICE.month,t('month'),['subN','o2','o3']]].map(([k,n,u,l])=>html`<div key=${k} class=${'plan '+k}><h3>${t(k)}</h3><p class="amt"><b>${n}</b> ${LANG==='ar'?'درهم':'AED'} ${u}</p><p class="tip">${k==='sub'?t('best'):''}</p><ul>${l.map(x=>html`<li key=${x}><${I} n=${x==='f4'?'info':'ok'}/>${t(x)}</li>`)}</ul>${k==='free'?html`<button class="btn wide" onClick=${go}>${t('start')}</button>`:html`<button class="btn dark wide" disabled>${t('soon')}</button>`}</div>`)}</div></div>`;
+function Mine({go,say}){
+  const[l,sl]=useState(null),[ask,sa]=useState('');useEffect(()=>{library().then(sl)},[]);
+  const del=async e=>{if(ask!==e.id)return sa(e.id);const n=(await library()).filter(x=>x.id!==e.id);try{await putSafe('library',n);sl(n);if(CUR?.id===e.id)CUR=null}catch{say(t('noSave'))}sa('')};
+  const open=async e=>{try{await openDesign(e);say(t('opened'));go()}catch(x){console.error(x);say(t('noOpen'))}};
+  return html`<div class="wrap"><h2 class="big">${t('mine')}</h2><p class="lead">${t(l&&!l.length?'none':'mineN')}</p><div class="lib">${(l||[]).map(e=>html`<article key=${e.id}><button class="pic" aria-label=${t('open')+' '+e.name} onClick=${()=>open(e)}>${e.thumb&&html`<img src=${e.thumb} alt=""/>`}</button><h3 dir="auto">${e.name}</h3><p><button onClick=${()=>open(e)}>${t('open')}</button><button class="w" onClick=${()=>del(e)}>${t(ask===e.id?'sure':'remove')}</button><span class="note">${new Date(e.updated).toLocaleDateString(LANG==='ar'?'ar-AE':'en-GB',{day:'numeric',month:'short'})}</span></p></article>`)}</div>${l&&!l.length&&html`<button class="btn dark" onClick=${go}>${t('start')}</button>`}</div>`;
+}
 
 function Sheet({S,chk}){
   const r=useRef(),st=useRef({});
@@ -763,27 +814,31 @@ function Sheet({S,chk}){
 }
 
 let dlP=null;const getDl=()=>dlP||(dlP=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null));
+const PG=()=>({'#pricing':'pricing','#my-designs':'mine'})[location.hash]||'';
 function App(){
-  const S=useStore(),[tab,setTab]=useState('cup'),[view,setView]=useState('3d'),[lang,sl]=useState(LANG),[msg,sm]=useState(''),[busy,sb]=useState(null),[over,so]=useState(false),[chk,sc]=useState({list:[],boxes:[]}),[gl,sg]=useState(true),cv=useRef(),en=useRef(),tm=useRef(),stop=useRef(false),stg=useRef(),[box,sbx]=useState([0,0]);
+  const S=useStore(),[tab,setTab]=useState('cup'),[view,setView]=useState('3d'),[lang,sl]=useState(LANG),[msg,sm]=useState(''),[busy,sb]=useState(null),[over,so]=useState(false),[chk,sc]=useState({list:[],boxes:[]}),[gl,sg]=useState(true),cv=useRef(),en=useRef(),tm=useRef(),stop=useRef(false),stg=useRef(),[box,sbx]=useState([0,0]),[isO,so2]=useState(false),[asV,sv]=useState(false),[page,sp]=useState(()=>PG()),[dlg,sd]=useState(false),[nm,sn]=useState(''),[wait,sw]=useState(false),own=isO&&!asV;OWNER=own;
   const say=useCallback(m=>{sm(m);clearTimeout(tm.current);tm.current=setTimeout(()=>sm(''),4200)},[]);
   LANG=lang;
   useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';persist()},[lang]);
-  useEffect(()=>{try{const e=en.current=new Engine(cv.current);e.onCam=(az,el)=>store.set({az,el},null);e.update(store.s);e.resize()}catch(x){console.error(x);sg(false);setView('2d')}getDl();
+  useEffect(()=>{try{const e=en.current=new Engine(cv.current);e.onCam=(az,el)=>store.set({az,el},null);e.update(store.s);e.resize()}catch(x){console.error(x);sg(false);setView('2d')}getDl();window.claude?.use?.('user').then(u=>u?.isOwner()).then(v=>so2(v===true)).catch(()=>{});
     const ro=new ResizeObserver(()=>sbx([stg.current.clientWidth,stg.current.clientHeight]));ro.observe(stg.current);
     const k=e=>{if((e.ctrlKey||e.metaKey)&&!/^(text|number)$/.test(e.target.type||'')){const q=e.key.toLowerCase();if(q==='z'){e.preventDefault();e.shiftKey?store.redo():store.undo()}else if(q==='y'){e.preventDefault();store.redo()}}};
     let n=0;const dg=e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();so(true);clearTimeout(n);n=setTimeout(()=>so(false),200)}},dp=e=>{if(e.dataTransfer?.files.length){e.preventDefault();so(false);addFiles([...e.dataTransfer.files],say)}};
-    addEventListener('keydown',k);addEventListener('dragover',dg);addEventListener('drop',dp);return()=>{removeEventListener('keydown',k);removeEventListener('dragover',dg);removeEventListener('drop',dp)}},[]);
+    const hc=()=>sp(PG());addEventListener('hashchange',hc);addEventListener('keydown',k);addEventListener('dragover',dg);addEventListener('drop',dp);return()=>{removeEventListener('hashchange',hc);removeEventListener('keydown',k);removeEventListener('dragover',dg);removeEventListener('drop',dp)}},[]);
   useEffect(()=>{en.current?.update(S)},[S]);
-  useEffect(()=>{if(en.current){en.current.hidden=view!=='3d';en.current.dirty=true;if(view==='3d')en.current.resize()}},[view]);
+  useEffect(()=>{if(en.current){en.current.hidden=view!=='3d'||!!page;en.current.dirty=true;if(view==='3d')en.current.resize()}},[view,page]);
   const ck=JSON.stringify([S.size,S.type,S.over,active(S),S.bleed,S.safe,S.paper,S.toBleed,lang]);
   useEffect(()=>{let live=true;const i=setTimeout(()=>check(store.s,active(store.s)).then(r=>live&&sc(r)).catch(console.error),260);return()=>{live=false;clearTimeout(i)}},[ck]);
   const go=k=>{setTab(k);if(k==='print')setView('2d');else if(k!=='art'&&k!=='export'&&gl)setView('3d')};
-  const run=async(fn,label='working')=>{stop.current=false;sb({label,p:null});await new Promise(r=>setTimeout(r,60));
+  const run=async(fn,label='working')=>{if(!OWNER)return;stop.current=false;sb({label,p:null});await new Promise(r=>setTimeout(r,60));
     try{const r=await fn(p=>{sb({label,p});return stop.current?false:true});if(!r)return;const[filename,blob]=r;
       if(window.claude?.use){const d=await getDl();if(!d)return say(t('noDl'));sb(null);await d.save({filename,data:blob});say(t('saved',{n:filename}))}
       else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3e4);say(t('saved',{n:filename}))}
     }catch(e){console.error(e);say(e?.code==='declined'?t('declined'):t('fail',{n:e?.message||e}))}finally{sb(null)}};
   const vw=(az,el)=>{store.set({az,el,spin:0,auto:false},'view');const e=en.current;if(e){e.spin=0;e.look(az,el)}};
+  const nav=p=>{location.hash=p?{pricing:'pricing',mine:'my-designs'}[p]:'studio';sp(p)};
+  const keep=async id=>{sw(true);try{let th='';const E=en.current;if(E&&E.c.width){E.draw();const c=mk(440,440*E.c.height/E.c.width),g=c.getContext('2d');g.drawImage(E.c,0,0,c.width,c.height);g.font='600 20px sans-serif';g.textAlign='center';g.fillStyle='rgba(255,255,255,.6)';g.strokeStyle='rgba(21,18,15,.35)';for(const y of[.3,.72]){g.strokeText('Cup by SBM',220,c.height*y);g.fillText('Cup by SBM',220,c.height*y)}th=c.toDataURL('image/jpeg',.8)}
+    await saveDesign(nm.trim()||`${t('cup')} ${store.s.size}`,id,th);sd(false);say(t('savedD'));if(page==='mine')sp('')}catch(e){console.error(e);say(t('noSave'))}sw(false)};
   const P=Panels[tab],G=geo(S),VS=[['front',0,6],['back',180,6],['left',-90,6],['right',90,6],['vtop',0,89],['bottom',0,-89]];
   let fr=null;if(tab==='export'&&view==='3d'&&S.ratio!=='view'&&box[0]){const[a,b]=S.ratio.split(':').map(Number),A=a/b,V=box[0]/box[1];fr=A<V?{height:box[1]-2,width:(box[1]-2)*A}:{width:box[0]-2,height:(box[0]-2)/A}}
   const warn=chk.list.filter(x=>x.sev==='w').length;
@@ -791,19 +846,24 @@ function App(){
   <header><h1><bdi>Cup by SBM</bdi><span>${t('studio')}</span></h1><div class="grow"/>
    <button class="ib" title=${t('undo')} aria-label=${t('undo')} disabled=${!store.past.length} onClick=${()=>store.undo()}><${I} n="undo"/></button><button class="ib" title=${t('redo')} aria-label=${t('redo')} disabled=${!store.fut.length} onClick=${()=>store.redo()}><${I} n="redo"/></button>
    <button id="lang" class="ib" style=${{padding:'0 10px',fontWeight:500}} lang=${lang==='ar'?'en':'ar'} onClick=${()=>sl(lang==='ar'?'en':'ar')}>${t('lang')}</button>
-   <button class="btn dark" onClick=${()=>go('export')}>${t('export')}</button></header>
+   <button class=${'hl'+(page==='pricing'?' on':'')} id="h-price" onClick=${()=>nav(page==='pricing'?'':'pricing')}>${t('price')}</button><button class=${'hl'+(page==='mine'?' on':'')} id="h-mine" onClick=${()=>nav(page==='mine'?'':'mine')}>${t('mine')}</button>
+   ${isO&&html`<button id="asv" class="hl hx" aria-pressed=${asV} onClick=${()=>sv(!asV)}>${t(asV?'asO':'asV')}</button>`}
+   ${page?html`<button class="btn dark" id="back" onClick=${()=>nav('')}>${t('back2')}</button>`:html`<button class="btn" id="save" onClick=${()=>{sn(CUR?.name||'');sd(true)}}>${t('save')}</button><button class="btn dark hx" onClick=${()=>go('export')}>${t('export')}</button>`}</header>
+  ${page&&html`<div class="pg">${page==='pricing'?html`<${Pricing} go=${()=>nav('')}/>`:html`<${Mine} go=${()=>nav('')} say=${say}/>`}</div>`}
+  ${dlg&&html`<div class="dlg" onClick=${e=>{if(e.target===e.currentTarget)sd(false)}} onKeyDown=${e=>{if(e.key==='Escape')sd(false)}}><form role="dialog" aria-modal="true" aria-label=${t('saveAs')} onSubmit=${e=>{e.preventDefault();keep(CUR?.id)}}><h2>${t('saveAs')}</h2><label class="fld" htmlFor="dname">${t('dname')}<input id="dname" class="sel" maxLength="80" autoFocus value=${nm} onChange=${e=>sn(e.target.value)}/></label><div class="row"><button type="button" class="btn" onClick=${()=>CUR?keep(''):sd(false)}>${t(CUR?'newD':'cancel')}</button><button class="btn dark" disabled=${wait}>${t(CUR?'upd':'save')}</button></div></form></div>`}
   <nav aria-label=${t('studio')}>${['cup','art','look','scene','print','export'].map(k=>html`<button key=${k} id=${'tab-'+k} class=${tab===k?'on':''} aria-pressed=${tab===k} onClick=${()=>go(k)}><${I} n=${k}/>${t(k)}</button>`)}</nav>
-  <aside key=${tab}><${P} S=${S} say=${say} eng=${()=>en.current} chk=${chk} run=${run}/></aside>
-  <main><div class="view" ref=${stg}>
+  <aside key=${tab}><${P} S=${S} say=${say} eng=${()=>en.current} chk=${chk} run=${run} isO=${isO} flip=${()=>sv(!asV)}/></aside>
+  <main><div class="view" ref=${stg} onContextMenu=${e=>{if(!own)e.preventDefault()}}>
     <div class="view v3" hidden=${view!=='3d'} style=${{position:'absolute',inset:0}}><canvas ref=${cv} role="img" aria-label=${t('v3')}/>${fr&&html`<div class="frame" style=${fr}/>`}</div>
     ${view==='2d'&&html`<div class="view v2" style=${{position:'absolute',inset:0}}><${Sheet} S=${S} chk=${chk}/></div>`}
-    <div class="tag">${view==='3d'?html`<b dir="auto">${S.size} ${t('oz')}</b> ${t(S.type)} · <span dir="ltr">${r1(G.W)} × ${r1(G.H)} ${t('mm')}</span>`:gl?t('drag'):t('nogl')}</div>
+    ${!own&&html`<div class="wm" aria-hidden="true"/>`}
+    <div class="tag">${view==='3d'?html`<b dir="auto">${S.size} ${t('oz')}</b> ${t(S.type)} · <span dir="ltr">${r1(G.W)} × ${r1(G.H)} ${t('mm')}</span> · <b dir="auto">${money(PRICE.cup)}</b> ${t('perCup')}`:gl?t('drag'):t('nogl')}</div>
     ${busy&&html`<div class="busy" role="status"><b>${t(busy.label)}${busy.p!==null?' '+Math.round(busy.p*100)+'%':''}</b><progress ...${busy.p!==null?{value:busy.p}:{}}/>${busy.p!==null&&html`<button class="btn" onClick=${()=>stop.current=true}>${t('cancel')}</button>`}</div>`}
    </div>
    <div class="bar"><div class="g"><button class=${view==='3d'?'on':''} aria-pressed=${view==='3d'} disabled=${!gl} onClick=${()=>setView('3d')}>${t('v3')}</button><button id="v2d" class=${view==='2d'?'on':''} aria-pressed=${view==='2d'} onClick=${()=>setView('2d')}>${t('v2')}${warn?html` <span style=${{color:'var(--warn)'}}>(${warn})</span>`:''}</button></div>
    ${view==='3d'?html`<div class="g">${VS.map(([k,a,e])=>html`<button key=${k} id=${'v-'+k} onClick=${()=>vw(a,e)}>${t(k)}</button>`)}</div><div class="g"><button class=${'ib'+(S.auto?' on':'')} title=${t('arot')} aria-label=${t('arot')} aria-pressed=${S.auto} onClick=${()=>store.set({auto:!S.auto})}><${I} n="rot"/></button><button class="ib" title=${t('zout')} aria-label=${t('zout')} onClick=${()=>en.current.zoom(1.18)}><${I} n="minus"/></button><button class="ib" title=${t('zin')} aria-label=${t('zin')} onClick=${()=>en.current.zoom(.85)}><${I} n="plus"/></button><button class="ib" title=${t('fit')} aria-label=${t('fit')} onClick=${()=>en.current.fit()}><${I} n="fit"/></button></div>`
    :html`<div class="g"><button class=${S.sheet==='fan'?'on':''} aria-pressed=${S.sheet==='fan'} onClick=${()=>store.set({sheet:'fan'})}>${t('fan')}</button><button id="flat" class=${S.sheet==='flat'?'on':''} aria-pressed=${S.sheet==='flat'} onClick=${()=>store.set({sheet:'flat'})}>${t('flat')}</button></div><div class="key">${[['cut','cut'],['bleed','bleed'],['safe','safe']].map(([k,c])=>html`<span key=${k}><i style=${{color:CLR[c],borderTopStyle:c==='cut'?'solid':'dashed'}}/>${t(k)}</span>`)}</div>`}</div>
-   ${msg&&html`<div class="toast" role="status">${msg}</div>`}</main>
+   </main>${msg&&html`<div class="toast" role="status">${msg}</div>`}
   ${over&&html`<div class="dropping">${t('dropHere')}</div>`}</div>`;
 }
 
